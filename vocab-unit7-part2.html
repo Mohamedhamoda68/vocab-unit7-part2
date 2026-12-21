@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0f172a">
+<title>Unit 7 – Part 2 | Lessons 3 &amp; 4 — مفردات</title>
+<style>
+:root{
+  --bg:#0f172a; --card:#1b2438; --card2:#222d45; --line:#33405c;
+  --txt:#eef2f8; --dim:#9fb0c9; --accent:#22c55e; --accent2:#38bdf8;
+  --warn:#f59e0b; --bad:#ef4444; --gold:#fbbf24;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--txt);
+  font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Arial",sans-serif;
+  font-size:16px; line-height:1.6; padding-bottom:86px;
+  overscroll-behavior-y:contain;
+}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif}
+header{
+  position:sticky; top:0; z-index:20; background:rgba(15,23,42,.96);
+  backdrop-filter:blur(6px); border-bottom:1px solid var(--line);
+  padding:10px 14px 8px;
+}
+.hrow{display:flex;align-items:center;gap:8px;justify-content:space-between}
+h1{font-size:15px;margin:0;font-weight:700;letter-spacing:.2px}
+h1 small{display:block;font-weight:400;color:var(--dim);font-size:11px;margin-top:2px}
+.streak{
+  background:var(--card2);border:1px solid var(--line);border-radius:999px;
+  padding:4px 10px;font-size:12px;white-space:nowrap;color:var(--gold)
+}
+.pbar{height:6px;border-radius:999px;background:#243049;margin-top:8px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+main{padding:12px}
+nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:30;
+  display:grid;grid-template-columns:repeat(5,1fr);
+  background:#131c2e;border-top:1px solid var(--line);
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+}
+nav button{
+  background:none;border:0;color:var(--dim);font:inherit;font-size:11px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:10px
+}
+nav button span{font-size:18px;line-height:1}
+nav button.on{color:var(--accent);background:#1c2a42}
+.view{display:none}
+.view.on{display:block}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;background:var(--card);border:1px solid var(--line);color:var(--dim);
+  border-radius:999px;padding:6px 12px;font-size:12px;white-space:nowrap
+}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#06230f;font-weight:700}
+.card{
+  background:linear-gradient(180deg,var(--card),var(--card2));
+  border:1px solid var(--line);border-radius:18px;padding:18px;
+  min-height:230px;display:flex;flex-direction:column;justify-content:center;
+  align-items:center;text-align:center;cursor:pointer;user-select:none;
+  box-shadow:0 8px 24px rgba(0,0,0,.25)
+}
+.card .front{font-size:30px;font-weight:700;word-break:break-word}
+.card .back{font-size:26px;font-weight:700;color:var(--accent);margin-top:6px}
+.card .pos{font-size:12px;color:var(--dim);margin-top:8px;letter-spacing:.4px}
+.card .hint{font-size:12px;color:var(--dim);margin-top:14px}
+.card.flip{animation:pop .18s ease}
+@keyframes pop{from{transform:scale(.98)}to{transform:scale(1)}}
+.row{display:flex;gap:8px;margin-top:10px}
+.btn{
+  flex:1;background:var(--card2);border:1px solid var(--line);color:var(--txt);
+  border-radius:12px;padding:11px 10px;font:inherit;font-size:14px;font-weight:600
+}
+.btn:active{transform:scale(.98)}
+.btn.ok{background:var(--accent);border-color:var(--accent);color:#06230f}
+.btn.no{background:#3a1b22;border-color:#7f2a35;color:#ffb4bf}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45}
+.qbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.qtext{font-size:17px;font-weight:700;margin:2px 0 12px}
+.opt{
+  display:block;width:100%;text-align:right;background:var(--card2);border:1px solid var(--line);
+  color:var(--txt);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;margin-bottom:8px
+}
+.opt.sel{border-color:var(--accent2)}
+.opt.right{background:#12351f;border-color:var(--accent);color:#b7f7cd}
+.opt.wrong{background:#3a1b22;border-color:var(--bad);color:#ffb4bf}
+.explain{
+  font-size:13px;color:var(--dim);background:#101a2c;border:1px dashed var(--line);
+  border-radius:12px;padding:10px;margin-top:4px
+}
+.explain b{color:var(--accent)}
+input[type=text]{
+  width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);
+  border-radius:12px;padding:13px;font:inherit;font-size:16px
+}
+input[type=text]:focus{outline:none;border-color:var(--accent2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--accent2)}
+.stat span{font-size:11px;color:var(--dim)}
+.gwrap{margin-top:12px}
+.gwrap .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-bottom:4px}
+.gwrap .bar{height:8px;background:#243049;border-radius:999px;overflow:hidden}
+.gwrap .bar i{display:block;height:100%;background:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 16px}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:right;vertical-align:top}
+th{background:#1c2740;color:var(--accent2);font-size:12px;font-weight:700}
+td.e{text-align:left}
+.sec{font-size:14px;font-weight:700;color:var(--accent);margin:18px 0 6px;border-right:4px solid var(--accent);padding-right:8px}
+.note{font-size:12px;color:var(--dim);background:#101a2c;border-radius:10px;padding:8px;margin:6px 0 12px}
+.badge{display:inline-block;font-size:11px;background:#243049;color:var(--dim);border-radius:6px;padding:1px 6px;margin-inline-start:6px}
+.wrongitem{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.wrongitem .w{font-weight:700}
+.wrongitem .a{font-size:13px;color:var(--dim)}
+.empty{text-align:center;color:var(--dim);padding:30px 10px;font-size:14px}
+.count{font-size:12px;color:var(--dim);text-align:center;margin-top:8px}
+
+body{overflow-x:hidden}
+main{max-width:100%;overflow-x:hidden}
+table{table-layout:fixed}
+td,th{overflow-wrap:anywhere;word-break:break-word}
+.fam{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.famT{font-weight:700;color:var(--accent2);font-size:14px;margin-bottom:4px}
+.famR{display:grid;grid-template-columns:56px 1fr;gap:2px 8px;padding:6px 0;border-top:1px dashed #2b3750}
+.famL{font-size:11px;color:var(--dim);align-self:start;padding-top:2px}
+.famA{grid-column:2;font-size:13px;color:#cbd5e1}
+.syn{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.syn .w{font-weight:700;font-size:15px}
+.syn .w span{font-size:12px;color:var(--dim);font-weight:400;margin-inline-start:6px}
+.syn .l{font-size:13px;margin-top:4px}
+.syn .l b{color:var(--accent2);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <h1>Unit 7 · Part 2 <small>Lesson 3: Paris or Berlin? · Lesson 4: A New Experience</small></h1>
+    <div class="streak" id="streak">★ 0 يوم</div>
+  </div>
+  <div class="pbar"><i id="pbar"></i></div>
+</header>
+
+<main>
+  <div class="chips" id="chips"></div>
+
+  <section class="view on" id="v-cards">
+    <div class="card" id="card" onclick="flipCard()">
+      <div class="pos" id="cPos">اضغط على الكارت</div>
+      <div class="front" id="cFront">—</div>
+      <div class="back" id="cBack" style="display:none"></div>
+      <div class="hint" id="cHint"></div>
+    </div>
+    <div class="row">
+      <button class="btn ok" onclick="gradeCard(true)">عرفتها ✓</button>
+      <button class="btn no" onclick="gradeCard(false)">مش عارفها ✗</button>
+    </div>
+    <div class="row">
+      <button class="btn ghost" onclick="flipCard()">اقلب الكارت</button>
+      <button class="btn ghost" onclick="toggleDir()" id="dirBtn">الاتجاه: إنجليزي ← عربي</button>
+    </div>
+    <div class="count" id="cardCount"></div>
+  </section>
+
+  <section class="view" id="v-quiz">
+    <div class="qbox">
+      <div class="qtext" id="qText">—</div>
+      <div id="qOpts"></div>
+      <div class="explain" id="qExp" style="display:none"></div>
+    </div>
+    <div class="row"><button class="btn" onclick="nextQuiz()">السؤال اللي بعده ›</button></div>
+    <div class="count" id="quizCount"></div>
+  </section>
+
+  <section class="view" id="v-write">
+    <div class="qbox">
+      <div class="qtext" id="wText">—</div>
+      <input type="text" id="wIn" placeholder="اكتب الإجابة هنا" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="row">
+        <button class="btn ok" onclick="checkWrite()">صحّح</button>
+        <button class="btn ghost" onclick="showWrite()">شوف الإجابة</button>
+      </div>
+      <div class="explain" id="wExp" style="display:none"></div>
+    </div>
+    <div class="row"><button class="btn" onclick="nextWrite()">اللي بعده ›</button></div>
+    <div class="count" id="writeCount"></div>
+  </section>
+
+  <section class="view" id="v-wrong">
+    <div id="wrongList"></div>
+    <div class="row"><button class="btn" onclick="reviewWrong()">راجع اللي غلطت فيه ›</button></div>
+    <div class="row"><button class="btn ghost" onclick="clearWrong()">فضّي القائمة</button></div>
+  </section>
+
+  <section class="view" id="v-stats">
+    <div class="grid2">
+      <div class="stat"><b id="sTotal">0</b><span>كلمة في الملف</span></div>
+      <div class="stat"><b id="sSeen">0</b><span>اتعرفت عليها</span></div>
+      <div class="stat"><b id="sAcc">0%</b><span>نسبة الإجابات الصح</span></div>
+      <div class="stat"><b id="sWrong">0</b><span>كلمات محتاجة مراجعة</span></div>
+    </div>
+    <div class="sec">التقدم في كل مجموعة</div>
+    <div id="sGroups"></div>
+    <div class="sec">الشاشة المرجعية</div>
+    <div class="row"><button class="btn ghost" onclick="switchView('v-book')">افتح جدول الكتاب كامل</button></div>
+  </section>
+
+  <section class="view" id="v-book">
+    <div class="sec">Key Vocabulary</div>
+    <table id="tKey"></table>
+    <div class="sec">Vocabulary on Reading &amp; Listening Texts</div>
+    <table id="tRead"></table>
+    <div class="sec">Phrases, Expressions &amp; Idioms</div>
+    <table id="tPhr"></table>
+    <div class="sec">Prepositions</div>
+    <table id="tPrep"></table>
+    <div class="sec">Derivatives</div>
+    <table id="tDer"></table>
+    <div class="sec">Examples</div>
+    <div id="exBox"></div>
+    <div class="sec">Words, Synonyms &amp; Antonyms</div>
+    <table id="tSyn"></table>
+    <div class="sec">Vocabulary Checkpoint 1</div>
+    <div id="cpBox"></div>
+  </section>
+</main>
+
+<nav>
+  <button class="on" data-v="v-cards" onclick="switchView('v-cards')"><span>▤</span>كروت</button>
+  <button data-v="v-quiz" onclick="switchView('v-quiz')"><span>✓</span>تست</button>
+  <button data-v="v-write" onclick="switchView('v-write')"><span>✎</span>كتابة</button>
+  <button data-v="v-wrong" onclick="switchView('v-wrong')"><span>↻</span>الغلط</button>
+  <button data-v="v-stats" onclick="switchView('v-stats')"><span>▦</span>إحصائيات</button>
+</nav>
+
+<script>
+/* ================= DATA ================= */
+const KEY = [
+ ["board","يركب طائرة","(v) (ed)"],
+ ["navigate","يتنقل/يبحر","(v) (d)"],
+ ["phrase","عبارة","(n)"],
+ ["ramen","رامين (أكلة يابانية)","(n)"]
+];
+const READ = [
+ ["alarm","إنذار","(n)"],
+ ["hand over","يسلم","(v) (ed)"],
+ ["reduce","يقلل","(v) (d)"],
+ ["attendant","مرافق/عامل/موظف","(n)"],
+ ["invitation","دعوة","(n)"],
+ ["reroute","يعيد التوجيه","(v) (d)"],
+ ["basic","أساسي","(adj)"],
+ ["luggage","أمتعة","(n)"],
+ ["shine","تسطع/تلمع","(v)"],
+ ["challenging","متحدي/صعب","(adj)"],
+ ["mistakenly","عن طريق الخطأ","(adv)"],
+ ["sign","علامة/إشارة/لافتة","(n) (v) (ed)"],
+ ["checklist","قائمة مرجعية","(n)"],
+ ["notice","ملاحظة/يلاحظ","(n) (v) (d)"],
+ ["size","حجم/مقاس","(n)"],
+ ["cleanliness","النظافة","(n)"],
+ ["observation","ملاحظة","(n)"],
+ ["staff","طاقم العمل","(n)"],
+ ["confusion","ارتباك","(n)"],
+ ["organization","تنظيم","(n)"],
+ ["steal","يسرق","(v)"],
+ ["embarrassed","محرج","(adj)"],
+ ["overwhelming","غامر/مرهق","(adj)"],
+ ["stress","توتر","(n)"],
+ ["emphasize","يؤكد على","(v) (d)"],
+ ["preparation","تحضير/تجهيز","(n)"],
+ ["system","نظام","(n)"],
+ ["error","خطأ","(n)"],
+ ["promotion","ترقية","(n)"],
+ ["taste","مذاق/يتذوق","(n) (v) (d)"],
+ ["essentials","ضروريات","(n)"],
+ ["queue","طابور/يقف في طابور","(n) (v) (d)"],
+ ["travel guide","دليل سفر سياحي","(n)"],
+ ["facilitate","يسهل/ييسر","(v) (d)"],
+ ["reassure","يطمئن","(v) (d)"],
+ ["traveler","مسافر","(n)"]
+];
+const PHR = [
+ ["change someone's view","يغيّر وجهة نظر شخص",""],
+ ["from all over the world","من جميع أنحاء العالم",""],
+ ["make traveling easier","يسهل السفر",""],
+ ["experience ... in person","يجرب ... شخصيًا",""],
+ ["in the rush","في عجلة من أمرنا",""],
+ ["stay healthy","يحافظ على الصحة",""]
+];
+const PREP = [
+ ["come over","يمر",""],
+ ["go back","يرجع",""],
+ ["go off","ينطلق",""]
+];
+const DER = [
+ ["attend","يحضر/يهتم بـ","(v)"],
+ ["attendance","حضور","(n)"],
+ ["attentive","منتبه/متيقظ","(adj)"],
+ ["emphasis","تأكيد","(n)"],
+ ["emphatic","مؤكد/حاسم","(adj)"],
+ ["facilitation","تيسير","(n)"],
+ ["facilitator","ميسر","(n)"],
+ ["facilitative","ميسر","(adj)"],
+ ["navigation","ملاحة","(n)"],
+ ["navigator","ملاح","(n)"],
+ ["navigable","ملاحي/صالح للملاحة","(adj)"],
+ ["observe","يلاحظ/يراقب","(v)"],
+ ["observer","مراقب","(n)"],
+ ["observant","مراقب/دقيق الملاحظة","(adj)"],
+ ["promote","يرقى/يعزز","(v)"],
+ ["promoter","مروّج","(n)"],
+ ["promotional","ترويجي","(adj)"],
+ ["reduction","تخفيض","(n)"],
+ ["reductive","اختزالي","(adj)"],
+ ["reducible","قابل للاختزال/التبسيط","(adj)"]
+];
+/* word, arabic of word, synonym(s), antonym(s), arabic of synonym, arabic of antonym */
+const SYN = [
+ ["challenging","متحدي/صعب","difficult/tough/hard","easy/simple","صعب/متحدي","سهل/بسيط"],
+ ["emphasize","يؤكد على","highlight/stress","downplay/minimize","يبرز/يؤكد","يقلل من أهمية"],
+ ["facilitate","يسهل/ييسر","assist/ease","hinder/obstruct","يساعد/يسهل","يعرقل/يعوق"],
+ ["navigate","يتنقل/يبحر","steer/guide","misdirect/mislead","يوجه/يقود","يضلل"],
+ ["organization","تنظيم","arrangement/planning","disorganization/disorder","ترتيب/تخطيط","فوضى/اضطراب"],
+ ["overwhelming","غامر/مرهق","overpowering/stressful","slight/negligible","طاغي/مرهق","طفيف/لا يُذكر"],
+ ["reduce","يقلل","decrease/diminish","increase/raise","يقلل/ينقص","يزيد/يرفع"],
+ ["stress","توتر","pressure/anxiety","calmness/relaxation","ضغط/قلق","هدوء/استرخاء"]
+];
+const EXAMPLES = [
+ ["From my window, I like to <b>observe</b> the birds building their nest in the tree.","(v)"],
+ ["The scientist's discovery was based on careful <b>observation</b> over many months.","(n)"],
+ ["An <b>observant</b> traveler will notice the small details that make each culture unique.","(adj)"]
+];
+const CHECKPOINT = [
+ {q:"First-class passengers may ______ the plane before economy passengers.",o:["check","board","depart","enjoy"],a:1,w:"board = يركب الطائرة. ركاب الدرجة الأولى بيركبوا الطيارة قبل الاقتصادية."},
+ {q:"The tourists struggled to ______ the crowded metro system in London.",o:["navigate","notice","represent","respond"],a:0,w:"navigate = يتنقل/يبحر في مكان. navigate the metro = يعرف يتنقل في المترو."},
+ {q:"The interviewer said that the ______ salary didn't include bonuses or other benefits.",o:["rich","extra","minor","basic"],a:3,w:"basic = أساسي. الراتب الأساسي مش شامل الحوافز (bonuses)."},
+ {q:"I felt ______ when my credit card was declined at the supermarket.",o:["confident","overwhelming","embarrassed"],a:2,w:"embarrassed = محرج. (الاختيار d مقطوع في الصورة)"}
+];
+
+/* ================= BUILD ================= */
+const GROUPS=[
+ {id:'key', name:'Key Vocabulary', rows:KEY},
+ {id:'read', name:'Reading & Listening', rows:READ},
+ {id:'phr', name:'Phrases &amp; Idioms', rows:PHR},
+ {id:'prep', name:'Prepositions', rows:PREP},
+ {id:'der', name:'Derivatives', rows:DER}
+];
+const ITEMS=[];
+GROUPS.forEach(g=>g.rows.forEach(r=>ITEMS.push({id:g.id+':'+r[0],en:r[0],ar:r[1],pos:r[2],g:g.id,kind:'w'})));
+SYN.forEach(r=>ITEMS.push({id:'syn:'+r[0],en:r[0],ar:r[1],pos:'',g:'syn',kind:'syn',syn:r[2],ant:r[3],synAr:r[4],antAr:r[5]}));
+const ALLGROUPS=GROUPS.concat([{id:'syn',name:'Synonyms & Antonyms'}]);
+const GNAME={};ALLGROUPS.forEach(g=>GNAME[g.id]=g.name);
+
+/* ================= STATE ================= */
+const LS='u7p2_vocab_v1';
+let S={stats:{},wrong:[],R:0,W:0,streak:0,last:''};
+try{const raw=localStorage.getItem(LS);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
+function st(id){if(!S.stats[id])S.stats[id]={s:0,r:0,w:0};return S.stats[id];}
+function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function touchDay(){
+  const t=today();if(S.last===t)return;
+  const y=new Date();y.setDate(y.getDate()-1);
+  const yd=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();
+  S.streak=(S.last===yd)?(S.streak+1):1;S.last=t;save();
+}
+function record(id,ok){
+  touchDay();const x=st(id);x.s++;
+  if(ok){x.r++;S.R++;const i=S.wrong.indexOf(id);if(i>-1)S.wrong.splice(i,1);}
+  else{x.w++;S.W++;if(S.wrong.indexOf(id)<0)S.wrong.push(id);}
+  save();refreshTop();
+}
+
+/* ================= HELPERS ================= */
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function normAr(s){
+  return (s||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+   .replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+   .replace(/[\u060C\u061B.,!?؟\/\\()\[\]\-–—'"]/g,' ')
+   .replace(/\s+/g,' ').trim();
+}
+function normEn(s){return (s||'').toLowerCase().replace(/\([^)]*\)/g,' ').replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim();}
+function alts(s){return (s||'').split(/[\/]|\s\.\.\.\s/).map(x=>x.trim()).filter(Boolean);}
+function matchAr(user,answer){
+  const u=normAr(user);if(!u)return false;
+  const list=[normAr(answer)].concat(alts(answer).map(normAr));
+  return list.some(a=>a&&(a===u||(u.length>=4&&a.indexOf(u)===0)||(a.length>=4&&u.indexOf(a)===0)));
+}
+function matchEn(user,answer){
+  const u=normEn(user);if(!u)return false;
+  const list=[normEn(answer)].concat(alts(answer).map(normEn));
+  return list.some(a=>a&&(a===u||(u.length>=4&&a.indexOf(u)===0)));
+}
+function posLabel(p){return p?p.replace(/[()]/g,'').toUpperCase():'';}
+
+/* ================= NAV ================= */
+let view='v-cards';
+function switchView(v){
+  view=v;
+  document.querySelectorAll('.view').forEach(e=>e.classList.remove('on'));
+  document.getElementById(v).classList.add('on');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  document.getElementById('chips').style.display=(v==='v-cards'||v==='v-quiz'||v==='v-write')?'flex':'none';
+  if(v==='v-wrong')renderWrong();
+  if(v==='v-stats')renderStats();
+  if(v==='v-book')renderBook();
+  window.scrollTo(0,0);
+}
+
+/* ================= FILTER CHIPS ================= */
+let filter='all';
+function buildChips(){
+  const box=document.getElementById('chips');
+  box.innerHTML='';
+  const mk=(id,name)=>{const b=document.createElement('button');b.className='chip'+(filter===id?' on':'');b.innerHTML=name;b.onclick=()=>{filter=id;buildChips();resetAll();};box.appendChild(b);};
+  mk('all','كل الكلمات ('+ITEMS.length+')');
+  ALLGROUPS.forEach(g=>mk(g.id,g.name));
+}
+function pool(){return filter==='all'?ITEMS.slice():ITEMS.filter(i=>i.g===filter);}
+
+/* ================= CARDS ================= */
+let dirEnAr=true, cQueue=[], cIdx=0, cFlipped=false;
+function resetAll(){cQueue=shuffle(pool());cIdx=0;cFlipped=false;drawCard();nextQuiz();nextWrite();}
+function drawCard(){
+  const it=cQueue[cIdx%cQueue.length];
+  if(!it)return;
+  const front=document.getElementById('cFront'),back=document.getElementById('cBack'),pos=document.getElementById('cPos'),hint=document.getElementById('cHint');
+  cFlipped=false;back.style.display='none';back.innerHTML='';
+  if(it.kind==='syn'){
+    pos.textContent='Synonyms & Antonyms';
+    front.innerHTML='<span class="en">'+it.en+'</span>';
+    back.innerHTML='<div class="back en">'+it.syn+'</div><div style="font-size:13px;color:#9fb0c9;margin-top:8px">المرادف: '+it.synAr+'</div><div style="font-size:13px;color:#ffb4bf;margin-top:4px">العكس: <span class="en">'+it.ant+'</span> — '+it.antAr+'</div>';
+    hint.textContent='دوس على الكارت تشوف المرادف والعكس';
+  }else if(dirEnAr){
+    pos.textContent=posLabel(it.pos)+' · '+GNAME[it.g].replace(/&amp;/g,'&');
+    front.innerHTML='<span class="en">'+it.en+'</span>';
+    back.innerHTML='<div class="back">'+it.ar+'</div>';
+    hint.textContent='دوس على الكارت تقلب على المعنى';
+  }else{
+    pos.textContent=GNAME[it.g].replace(/&amp;/g,'&');
+    front.innerHTML='<div class="front" style="font-size:26px">'+it.ar+'</div>';
+    back.innerHTML='<div class="back en">'+it.en+'</div>';
+    hint.textContent='دوس على الكارت تقلب على الكلمة';
+  }
+  document.getElementById('cardCount').textContent='كارت '+((cIdx%cQueue.length)+1)+' من '+cQueue.length;
+}
+function flipCard(){
+  const it=cQueue[cIdx%cQueue.length];if(!it)return;
+  cFlipped=!cFlipped;
+  document.getElementById('cBack').style.display=cFlipped?'block':'none';
+  document.getElementById('cFront').style.opacity=cFlipped?'.35':'1';
+  document.getElementById('card').classList.toggle('flip',cFlipped);
+}
+function gradeCard(ok){
+  const it=cQueue[cIdx%cQueue.length];if(!it)return;
+  record(it.id,ok);cIdx++;document.getElementById('cFront').style.opacity='1';drawCard();
+}
+function toggleDir(){
+  dirEnAr=!dirEnAr;
+  document.getElementById('dirBtn').textContent='الاتجاه: '+(dirEnAr?'إنجليزي ← عربي':'عربي ← إنجليزي');
+  document.getElementById('cFront').style.opacity='1';drawCard();
+}
+
+/* ================= QUIZ ================= */
+let qCur=null;
+function toks(s){const t={};alts(s).forEach(a=>normAr(a).split(' ').forEach(w=>{if(w)t[w]=1;}));return t;}
+function arabicPool(exclude){
+  const seen={},out=[],bad=toks(exclude);
+  pool().forEach(i=>{
+    if(i.kind!=='w'||i.ar===exclude)return;
+    const t=toks(i.ar);
+    for(const w in t){if(bad[w])return;}
+    if(!seen[i.ar]){seen[i.ar]=1;out.push(i);}
+  });
+  return out;
+}
+function nextQuiz(){
+  const p=pool();if(!p.length)return;
+  const it=p[Math.floor(Math.random()*p.length)];
+  qCur=it;
+  const qt=document.getElementById('qText'),opts=document.getElementById('qOpts'),ex=document.getElementById('qExp');
+  ex.style.display='none';opts.innerHTML='';
+  let correct,others;
+  if(it.kind==='syn'){
+    qt.innerHTML='إيه المرادف (synonym) الصح لـ <span class="en" style="color:#38bdf8">'+it.en+'</span>؟';
+    correct=it.syn;
+    others=shuffle(SYN.filter(r=>r[0]!==it.en)).slice(0,3).map(r=>r[2]);
+  }else{
+    qt.innerHTML='إيه معنى <span class="en" style="color:#38bdf8">'+it.en+'</span> <span class="badge">'+posLabel(it.pos)+'</span>؟';
+    correct=it.ar;
+    others=shuffle(arabicPool(it.ar)).slice(0,3).map(i=>i.ar);
+  }
+  const options=shuffle([correct].concat(others));
+  options.forEach(o=>{
+    const b=document.createElement('button');b.className='opt';b.innerHTML='<span class="'+(it.kind==='syn'?'en':'')+'">'+o+'</span>';
+    b.onclick=()=>answerQuiz(b,o===correct,correct);
+    opts.appendChild(b);
+  });
+  document.getElementById('quizCount').textContent='المجموعة: '+GNAME[it.g].replace(/&amp;/g,'&')+' · '+pool().length+' كلمة';
+}
+function answerQuiz(btn,ok,correct){
+  if(document.getElementById('qExp').style.display==='block')return;
+  document.querySelectorAll('#qOpts .opt').forEach(b=>{b.disabled=true;});
+  btn.classList.add(ok?'right':'wrong');
+  const it=qCur;
+  record(it.id,ok);
+  const ex=document.getElementById('qExp');
+  ex.style.display='block';
+  if(!ok){
+    document.querySelectorAll('#qOpts .opt').forEach(b=>{if(b.textContent===correct)b.classList.add('right');});
+  }
+  if(it.kind==='syn'){
+    ex.innerHTML='<b>الصح: '+correct+'</b> — '+it.synAr+'<br>العكس: <span class="en">'+it.ant+'</span> = '+it.antAr+' · الكلمة نفسها: '+it.ar;
+  }else{
+    ex.innerHTML='<b>الصح: '+it.ar+'</b> = <span class="en">'+it.en+'</span> '+(it.pos||'')+'<br>'+GNAME[it.g].replace(/&amp;/g,'&');
+  }
+}
+
+/* ================= WRITE ================= */
+let wCur=null,wDirEnAr=true;
+function nextWrite(){
+  const p=pool();if(!p.length)return;
+  const it=p[Math.floor(Math.random()*p.length)];wCur=it;
+  const t=document.getElementById('wText'),inp=document.getElementById('wIn'),ex=document.getElementById('wExp');
+  ex.style.display='none';inp.value='';inp.style.borderColor='';inp.disabled=false;
+  if(it.kind==='syn'){
+    t.innerHTML='اكتب مرادف <span class="en" style="color:#38bdf8">'+it.en+'</span> (كلمة إنجليزي واحدة) — معناه: '+it.ar;
+  }else if(wDirEnAr){
+    t.innerHTML='اكتب معنى <span class="en" style="color:#38bdf8">'+it.en+'</span> بالعربي';
+  }else{
+    t.innerHTML='اكتب الكلمة الإنجليزي لـ «<b>'+it.ar+'</b>»';
+  }
+  document.getElementById('writeCount').textContent='المجموعة: '+GNAME[it.g].replace(/&amp;/g,'&');
+}
+function checkWrite(){
+  const it=wCur;if(!it)return;
+  const v=document.getElementById('wIn').value;
+  if(!v.trim())return;
+  let ok;
+  if(it.kind==='syn')ok=matchEn(v,it.syn);
+  else if(wDirEnAr)ok=matchAr(v,it.ar);
+  else ok=matchEn(v,it.en);
+  record(it.id,ok);
+  const ex=document.getElementById('wExp');ex.style.display='block';
+  document.getElementById('wIn').style.borderColor=ok?'#22c55e':'#ef4444';
+  if(it.kind==='syn')ex.innerHTML=(ok?'<b>صح ✓</b> ':'<b>الإجابة: '+it.syn+'</b> ')+'— المرادف العربي: '+it.synAr+' · العكس: '+it.ant+' ('+it.antAr+')';
+  else ex.innerHTML=(ok?'<b>صح ✓</b> ':'<b>الإجابة: '+(wDirEnAr?it.ar:it.en)+'</b> ')+'= '+(wDirEnAr?'<span class="en">'+it.en+'</span> '+it.pos:it.ar);
+}
+function showWrite(){
+  const it=wCur;if(!it)return;
+  const ex=document.getElementById('wExp');ex.style.display='block';
+  if(it.kind==='syn')ex.innerHTML='<b>'+it.syn+'</b> — '+it.synAr+' · العكس: '+it.ant+' ('+it.antAr+')';
+  else ex.innerHTML='<b>'+(wDirEnAr?it.ar:it.en)+'</b> = '+(wDirEnAr?'<span class="en">'+it.en+'</span>':it.ar);
+  record(it.id,false);
+}
+
+/* ================= WRONG LIST ================= */
+function renderWrong(){
+  const box=document.getElementById('wrongList');
+  if(!S.wrong.length){box.innerHTML='<div class="empty">مفيش كلمات غلط لحد دلوقتي 👌<br>ابدأ من تاب «تست» أو «كتابة».</div>';return;}
+  box.innerHTML='';
+  S.wrong.forEach(id=>{
+    const it=ITEMS.find(i=>i.id===id);if(!it)return;
+    const d=document.createElement('div');d.className='wrongitem';
+    d.innerHTML='<div><div class="w en">'+it.en+'</div><div class="a">'+(it.kind==='syn'?it.synAr:it.ar)+'</div></div><div class="a">'+st(id).w+' غلط</div>';
+    box.appendChild(d);
+  });
+}
+function reviewWrong(){
+  if(!S.wrong.length)return;
+  cQueue=shuffle(ITEMS.filter(i=>S.wrong.indexOf(i.id)>-1));cIdx=0;dirEnAr=true;
+  document.getElementById('dirBtn').textContent='الاتجاه: إنجليزي ← عربي';
+  switchView('v-cards');drawCard();
+}
+function clearWrong(){S.wrong=[];save();renderWrong();refreshTop();}
+
+/* ================= STATS ================= */
+function refreshTop(){
+  const seen=ITEMS.filter(i=>st(i.id).s>0).length;
+  document.getElementById('pbar').style.width=(seen/ITEMS.length*100).toFixed(1)+'%';
+  document.getElementById('streak').textContent='★ '+S.streak+' يوم';
+  if(view==='v-stats')renderStats();
+}
+function renderStats(){
+  const seen=ITEMS.filter(i=>st(i.id).s>0).length;
+  document.getElementById('sTotal').textContent=ITEMS.length;
+  document.getElementById('sSeen').textContent=seen;
+  const tot=S.R+S.W;
+  document.getElementById('sAcc').textContent=tot?Math.round(S.R/tot*100)+'%':'0%';
+  document.getElementById('sWrong').textContent=S.wrong.length;
+  const box=document.getElementById('sGroups');box.innerHTML='';
+  ALLGROUPS.forEach(g=>{
+    const items=ITEMS.filter(i=>i.g===g.id);
+    const s=items.filter(i=>st(i.id).s>0).length;
+    const pct=items.length?Math.round(s/items.length*100):0;
+    const d=document.createElement('div');d.className='gwrap';
+    d.innerHTML='<div class="lbl"><span>'+g.name+'</span><span>'+s+'/'+items.length+'</span></div><div class="bar"><i style="width:'+pct+'%"></i></div>';
+    box.appendChild(d);
+  });
+}
+
+/* ================= BOOK ================= */
+function tbl(id,head,rows){
+  const t=document.getElementById(id);
+  let h='<tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr>';
+  rows.forEach(r=>{h+='<tr>'+r.map((c,i)=>'<td'+(i===0?' class="e"':'')+'>'+c+'</td>').join('')+'</tr>';});
+  t.innerHTML=h;
+}
+function fam(title,rows){
+  return '<div class="fam"><div class="famT en">'+title+'</div>'+rows.map(r=>'<div class="famR"><span class="famL">'+r[0]+'</span><span class="en">'+r[1]+'</span><span class="famA">'+r[2]+'</span></div>').join('')+'</div>';
+}
+function renderBook(){
+  if(document.getElementById('tKey').innerHTML)return;
+  tbl('tKey',['Word','المعنى'],[['<span class="en">board (v) (ed)</span>','يركب طائرة'],['<span class="en">navigate (v) (d)</span>','يتنقل/يبحر'],['<span class="en">phrase (n)</span>','عبارة'],['<span class="en">ramen (n)</span>','رامين (أكلة يابانية)']]);
+  tbl('tRead',['Word','المعنى'],READ.map(r=>['<span class="en">'+r[0]+' '+r[2]+'</span>',r[1]]));
+  tbl('tPhr',['التعبير','المعنى'],PHR.map(r=>['<span class="en">'+r[0]+'</span>',r[1]]));
+  tbl('tPrep',['Phrasal verb','المعنى'],PREP.map(r=>['<span class="en">'+r[0]+'</span>',r[1]]));
+  document.getElementById('tPrep').insertAdjacentHTML('afterend','<div class="note" style="margin-top:8px">ملاحظة: معنى <span class="en">come over</span> في الصورة غير واضح (الأقرب: يمر).</div>');
+  document.getElementById('tDer').innerHTML=
+    fam('attend',[['Verb','attend','يحضر/يهتم بـ'],['Noun','attendant','مرافق/عامل'],['Noun','attendance','حضور'],['Adj','attentive','منتبه/متيقظ']])+
+    fam('emphasize',[['Verb','emphasize','يؤكد'],['Noun','emphasis','تأكيد'],['Adj','emphatic','مؤكد/حاسم']])+
+    fam('facilitate',[['Verb','facilitate','يسهل/ييسر'],['Noun','facilitation','تيسير'],['Noun','facilitator','ميسر'],['Adj','facilitative','ميسر']])+
+    fam('navigate',[['Verb','navigate','يبحر/يتجول'],['Noun','navigation','ملاحة'],['Noun','navigator','ملاح'],['Adj','navigable','ملاحي/صالح للملاحة']])+
+    fam('observe',[['Verb','observe','يلاحظ/يراقب'],['Noun','observation','ملاحظة'],['Noun','observer','مراقب'],['Adj','observant','مراقب/دقيق الملاحظة']])+
+    fam('promote',[['Verb','promote','يرقى/يعزز'],['Noun','promotion','ترقية'],['Noun','promoter','مروّج'],['Adj','promotional','ترويجي']])+
+    fam('reduce',[['Verb','reduce','يقلل'],['Noun','reduction','تخفيض'],['Adj','reductive','اختزالي'],['Adj','reducible','قابل للاختزال/التبسيط']]);
+  document.getElementById('tSyn').innerHTML=SYN.map(r=>'<div class="syn"><div class="w en">'+r[0]+'<span>'+r[1]+'</span></div><div class="l">المرادف: <b class="en">'+r[2]+'</b> — '+r[4]+'</div><div class="l">المضاد: <b class="en">'+r[3]+'</b> — '+r[5]+'</div></div>').join('');
+  document.getElementById('exBox').innerHTML='<div class="note">تعلّم أن تستخدم ما تحفظ. لاحظ الأمثلة التالية:</div>'+EXAMPLES.map(e=>'<div style="margin-bottom:10px"><span class="en">'+e[0]+'</span> <span class="badge">'+e[1]+'</span></div>').join('');
+  document.getElementById('cpBox').innerHTML='<div class="note">Choose the correct answer from a, b, c, or d:</div>'+CHECKPOINT.map((c,i)=>'<div style="margin-bottom:14px"><div><b>'+(i+1)+'.</b> <span class="en">'+c.q+'</span></div><div style="font-size:13px;color:#9fb0c9;margin:4px 0">'+c.o.map((o,j)=>'<span class="en">'+String.fromCharCode(97+j)+') '+o+'</span>').join(' &nbsp; ')+'</div><div style="font-size:13px;color:#22c55e">الإجابة: '+String.fromCharCode(97+c.a)+') <span class="en">'+c.o[c.a]+'</span></div><div style="font-size:12px;color:#9fb0c9">'+c.w+'</div>'+(c.n?'<div style="font-size:12px;color:#f59e0b">'+c.n+'</div>':'')+'</div>').join('');
+}
+
+/* ================= INIT ================= */
+buildChips();resetAll();refreshTop();
+
+/* deep link: #v-quiz / #v-book ... */
+(function(){var h=(location.hash||'').replace('#','');if(h&&document.getElementById(h)){switchView(h);}})();
+document.getElementById('wIn').addEventListener('keydown',e=>{if(e.key==='Enter')checkWrite();});
+</script>
+</body>
+</html>
