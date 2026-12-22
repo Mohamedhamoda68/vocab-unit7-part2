@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#0f172a">
-<title>إعداد محمد حموده — Unit 7 · Part 2 مفردات</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>إنشاء محمد حموده — Unit 7 · Part 2 مفردات</title>
 <style>
 :root{
   --bg:#0f172a; --card:#1b2438; --card2:#222d45; --line:#33405c;
@@ -138,7 +140,7 @@ td,th{overflow-wrap:anywhere;word-break:break-word}
 </head>
 <body>
 <header>
-  <div class="owner">إعداد محمد حموده</div>
+  <div class="owner">إنشاء محمد حموده</div>
   <div class="hrow">
     <h1>Unit 7 · Part 2 <small>Lesson 3: Paris or Berlin? · Lesson 4: A New Experience</small></h1>
     <div class="streak" id="streak">★ 0 يوم</div>
@@ -641,5 +643,16 @@ buildChips();resetAll();refreshTop();
 (function(){var h=(location.hash||'').replace('#','');if(h&&document.getElementById(h)){switchView(h);}})();
 document.getElementById('wIn').addEventListener('keydown',e=>{if(e.key==='Enter')checkWrite();});
 </script>
+<script>
+/* ============ PWA: service worker registration (offline support) ============ */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js', {scope: './'}).catch(function (err) {
+      console.warn('service worker registration failed:', err);
+    });
+  });
+}
+</script>
 </body>
 </html>
+
