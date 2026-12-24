@@ -566,24 +566,53 @@ function toast(msg){
 }
 
 /* ================= speech ================= */
-let VOICE=null;
-function pickVoice(){
-  if(!('speechSynthesis' in window)) return;
+function normalizedVoiceLang(v){
+  return String((v&&v.lang)||'').replace(/_/g,'-').toLowerCase();
+}
+function voiceQuality(v){
+  const name=String((v&&v.name)||'');
+  let score=0;
+  if(/neural|natural|enhanced|premium|online/i.test(name)) score+=100;
+  if(/aria|jenny|samantha|google/i.test(name)) score+=10;
+  if(v&&v.localService) score+=1;
+  return score;
+}
+function bestVoice(list){
+  return list.slice().sort(function(a,b){return voiceQuality(b)-voiceQuality(a);})[0]||null;
+}
+function selectVoice(text){
+  if(!('speechSynthesis' in window)) return null;
   try{
-    const vs = speechSynthesis.getVoices()||[];
-    VOICE = vs.filter(function(v){return /^en[-_]US/i.test(v.lang);}).filter(function(v){return /samantha|zira|aria|jenny|google us|female/i.test(v.name);})[0]
-         || vs.filter(function(v){return /^en/i.test(v.lang);})[0] || null;
-  }catch(e){}
+    const vs=speechSynthesis.getVoices()||[];
+    const isArabic=/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(String(text));
+    const lang=function(v){return normalizedVoiceLang(v);};
+    if(isArabic){
+      const eg=vs.filter(function(v){return lang(v)==='ar-eg';});
+      if(eg.length) return bestVoice(eg);
+      const sa=vs.filter(function(v){return lang(v)==='ar-sa';});
+      if(sa.length) return bestVoice(sa);
+      return bestVoice(vs.filter(function(v){return /^ar(?:-|$)/.test(lang(v));}));
+    }
+    const english=vs.filter(function(v){return /^en-(?:us|gb)$/.test(lang(v));});
+    if(english.length){
+      return english.sort(function(a,b){
+        const score=function(v){return voiceQuality(v)+(lang(v)==='en-us'?1:0);};
+        return score(b)-score(a);
+      })[0];
+    }
+    return bestVoice(vs.filter(function(v){return /^en(?:-|$)/.test(lang(v));}));
+  }catch(e){return null;}
 }
 const SPEECH = ('speechSynthesis' in window) && ('SpeechSynthesisUtterance' in window);
-if(SPEECH){ pickVoice(); try{ speechSynthesis.onvoiceschanged = pickVoice; }catch(e){} }
 function speak(text){
   if(!SPEECH){ toast('النطق مش مدعوم على الجهاز ده'); return; }
   try{
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(String(text));
-    u.lang='en-US'; u.rate=0.92; u.pitch=1;
-    if(VOICE) u.voice=VOICE;
+    const voice=selectVoice(text);
+    u.lang=voice ? voice.lang : (/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(String(text)) ? 'ar-EG' : 'en-US');
+    u.rate=0.8; u.pitch=1;
+    if(voice) u.voice=voice;
     speechSynthesis.speak(u);
   }catch(e){ toast('مش قادر يشغل الصوت'); }
 }
