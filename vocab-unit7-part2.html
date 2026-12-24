@@ -732,7 +732,9 @@ function afterRender(){
 /* ---------- cards ---------- */
 function cardHTML(it, dir, flipped){
   const front = dir==='en2ar' ? '<div class="front en">'+esc(it.en)+'</div>' : '<div class="front">'+meaningOf(it)+'</div>';
-  const back  = dir==='en2ar' ? '<div class="back">'+meaningOf(it)+'</div>' : '<div class="back en">'+esc(it.en)+'</div>';
+  const back  = dir==='en2ar'
+    ? '<div class="sub en" style="font-size:18px;color:#9fb0c9;font-weight:600">'+esc(it.en)+'</div><div class="back">'+meaningOf(it)+'</div>'
+    : '<div class="sub" style="font-size:18px;color:#9fb0c9;font-weight:600">'+meaningOf(it)+'</div><div class="back en">'+esc(it.en)+'</div>';
   const m = mastery(it.id);
   let dots='<div class="dots">'; for(let i=0;i<3;i++) dots+='<i class="'+(i<m?'on':'')+'"></i>'; dots+='</div>';
   return '<div class="fcard'+(flipped?' flipped':'')+'" data-act="flip">'
@@ -741,7 +743,7 @@ function cardHTML(it, dir, flipped){
     + (flipped ? back : front)
     + '<div class="row" style="justify-content:center;gap:10px;margin-top:6px">'
       + speaker(it.en)
-      + '<span class="sub">'+(flipped ? 'المعنى ↑' : 'اضغط على الكارت')+'</span>'
+      + '<span class="sub">'+(flipped ? 'اضغط للرجوع' : 'اضغط على الكارت')+'</span>'
     + '</div>'
     + dots
     + (it.kind==='syn' ? '<div class="sub" style="font-size:12px;margin-top:8px">المرادف: <span class="en">'+esc(it.syn)+'</span> — المضاد: <span class="en">'+esc(it.ant)+'</span></div>' : '')
