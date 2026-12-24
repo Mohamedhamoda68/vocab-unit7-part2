@@ -2,657 +2,1328 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>إنشاء محمد حموده — Unit 7 · Part 2 مفردات</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>إنشاء محمد حموده — مفردات إنجليزي</title>
 <style>
 :root{
-  --bg:#0f172a; --card:#1b2438; --card2:#222d45; --line:#33405c;
-  --txt:#eef2f8; --dim:#9fb0c9; --accent:#22c55e; --accent2:#38bdf8;
-  --warn:#f59e0b; --bad:#ef4444; --gold:#fbbf24;
+  --bg:#0b1220; --bg2:#0f172a; --card:#1a2438; --card2:#212d46; --line:#2f3d59;
+  --txt:#eef2f8; --dim:#9fb0c9; --dim2:#6f819c;
+  --accent:#22c55e; --accent2:#38bdf8; --warn:#f59e0b; --bad:#ef4444; --gold:#fbbf24;
+  --violet:#a78bfa;
+  --r:16px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
-  background:var(--bg); color:var(--txt);
-  font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Arial",sans-serif;
-  font-size:16px; line-height:1.6; padding-bottom:86px;
-  overscroll-behavior-y:contain;
+  background:radial-gradient(1200px 600px at 50% -10%,#16233b 0%,var(--bg) 55%) no-repeat, var(--bg);
+  color:var(--txt); font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Arial",sans-serif;
+  font-size:16px; line-height:1.6; padding-bottom:28px; overscroll-behavior-y:contain;
+  min-height:100vh;
 }
-.en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Arial,sans-serif}
-header{
-  position:sticky; top:0; z-index:20; background:rgba(15,23,42,.96);
-  backdrop-filter:blur(6px); border-bottom:1px solid var(--line);
-  padding:10px 14px 8px;
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto}
+
+/* ===== header ===== */
+header{position:sticky;top:0;z-index:30;background:rgba(11,18,32,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 14px 6px}
+h1{font-size:15px;margin:0;font-weight:700;letter-spacing:.2px;line-height:1.35}
+h1 small{display:block;font-weight:400;color:var(--dim);font-size:11px;margin-top:1px}
+.badge{background:linear-gradient(135deg,#1d3a2a,#1b2b46);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:11.5px;white-space:nowrap;color:var(--gold);font-weight:600}
+.units{display:flex;gap:8px;padding:2px 14px 8px}
+.unit{
+  flex:1;border:1px solid var(--line);background:var(--card);color:var(--dim);
+  border-radius:12px;padding:8px 6px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:1px;transition:.15s
 }
-.hrow{display:flex;align-items:center;gap:8px;justify-content:space-between}
-h1{font-size:15px;margin:0;font-weight:700;letter-spacing:.2px}
-h1 small{display:block;font-weight:400;color:var(--dim);font-size:11px;margin-top:2px}
-.streak{
-  background:var(--card2);border:1px solid var(--line);border-radius:999px;
-  padding:4px 10px;font-size:12px;white-space:nowrap;color:var(--gold)
-}
-.pbar{height:6px;border-radius:999px;background:#243049;margin-top:8px;overflow:hidden}
-.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
-main{padding:12px}
-nav{
-  position:fixed;bottom:0;left:0;right:0;z-index:30;
-  display:grid;grid-template-columns:repeat(5,1fr);
-  background:#131c2e;border-top:1px solid var(--line);
-  padding:6px 4px calc(6px + env(safe-area-inset-bottom));
-}
-nav button{
-  background:none;border:0;color:var(--dim);font:inherit;font-size:11px;
-  display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:10px
-}
-nav button span{font-size:18px;line-height:1}
-nav button.on{color:var(--accent);background:#1c2a42}
-.view{display:none}
-.view.on{display:block}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{
+.unit b{font-size:13px}
+.unit span{font-size:10.5px;font-weight:400;opacity:.85}
+.unit.on{background:linear-gradient(135deg,#1e4d36,#1c3a52);border-color:#2f7d55;color:#eafff3;box-shadow:0 0 0 1px rgba(34,197,94,.25) inset}
+.pbar{height:5px;background:#1c2740;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .35s}
+
+/* ===== mode bar ===== */
+.modes{display:flex;gap:7px;overflow-x:auto;padding:10px 14px;scrollbar-width:none;background:rgba(11,18,32,.6);border-bottom:1px solid var(--line);position:relative}
+.modes::-webkit-scrollbar{display:none}
+.mode{
   flex:0 0 auto;background:var(--card);border:1px solid var(--line);color:var(--dim);
-  border-radius:999px;padding:6px 12px;font-size:12px;white-space:nowrap
+  border-radius:999px;padding:7px 13px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap;
+  display:flex;align-items:center;gap:5px;transition:.15s
 }
-.chip.on{background:var(--accent);border-color:var(--accent);color:#06230f;font-weight:700}
-.card{
-  background:linear-gradient(180deg,var(--card),var(--card2));
-  border:1px solid var(--line);border-radius:18px;padding:18px;
-  min-height:230px;display:flex;flex-direction:column;justify-content:center;
-  align-items:center;text-align:center;cursor:pointer;user-select:none;
-  box-shadow:0 8px 24px rgba(0,0,0,.25)
-}
-.card .front{font-size:30px;font-weight:700;word-break:break-word}
-.card .back{font-size:26px;font-weight:700;color:var(--accent);margin-top:6px}
-.card .pos{font-size:12px;color:var(--dim);margin-top:8px;letter-spacing:.4px}
-.card .hint{font-size:12px;color:var(--dim);margin-top:14px}
-.card.flip{animation:pop .18s ease}
-@keyframes pop{from{transform:scale(.98)}to{transform:scale(1)}}
-.row{display:flex;gap:8px;margin-top:10px}
+.mode.on{background:var(--accent);border-color:var(--accent);color:#06230f;font-weight:700}
+.mode .ic{font-size:14px;line-height:1}
+
+/* ===== generic ===== */
+main{padding:14px;max-width:760px;margin:0 auto}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.panel h2{font-size:14px;margin:0 0 10px;display:flex;align-items:center;gap:7px;justify-content:space-between}
+.panel h2 .t{display:flex;align-items:center;gap:7px}
+.muted{color:var(--dim);font-size:12.5px}
+.hintline{color:var(--dim2);font-size:11.5px;margin-top:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.spread{justify-content:space-between}
 .btn{
-  flex:1;background:var(--card2);border:1px solid var(--line);color:var(--txt);
-  border-radius:12px;padding:11px 10px;font:inherit;font-size:14px;font-weight:600
+  background:var(--card2);border:1px solid var(--line);color:var(--txt);font:inherit;font-size:14px;
+  padding:11px 16px;border-radius:12px;cursor:pointer;font-weight:600;transition:.15s;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px
 }
-.btn:active{transform:scale(.98)}
-.btn.ok{background:var(--accent);border-color:var(--accent);color:#06230f}
-.btn.no{background:#3a1b22;border-color:#7f2a35;color:#ffb4bf}
+.btn:active{transform:scale(.985)}
+.btn.primary{background:linear-gradient(135deg,#22c55e,#16a34a);border-color:#16a34a;color:#04240f}
+.btn.blue{background:linear-gradient(135deg,#38bdf8,#0ea5e9);border-color:#0284c7;color:#04202e}
 .btn.ghost{background:transparent}
-.btn:disabled{opacity:.45}
-.qbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
-.qtext{font-size:17px;font-weight:700;margin:2px 0 12px}
+.btn.danger{background:#3a1c22;border-color:#6b2b33;color:#ffc9cf}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.sm{padding:7px 11px;font-size:12.5px;border-radius:10px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:6px 12px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+.chip.on{background:#1d4ed8;border-color:#2563eb;color:#fff;font-weight:700}
+.speak{background:#22304a;border:1px solid var(--line);border-radius:10px;color:var(--accent2);width:34px;height:34px;font-size:15px;cursor:pointer;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center}
+.speak:active{transform:scale(.94)}
+
+/* ===== card (flashcard) ===== */
+.fcard{
+  background:linear-gradient(160deg,#1e2a42,#182135);border:1px solid var(--line);border-radius:22px;
+  padding:26px 18px;min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;text-align:center;cursor:pointer;box-shadow:0 14px 40px -24px #000;position:relative
+}
+.fcard .pos{position:absolute;top:12px;right:14px;font-size:10.5px;color:var(--dim2);letter-spacing:.4px}
+.fcard .gname{position:absolute;top:12px;left:14px;font-size:10.5px;color:var(--dim2)}
+.fcard .front{font-size:30px;font-weight:700;line-height:1.3;word-break:break-word}
+.fcard .back{font-size:25px;font-weight:700;color:#b9f6cd;line-height:1.4}
+.fcard .sub{font-size:13px;color:var(--dim)}
+.fcard.flipped .front{font-size:22px;color:var(--dim)}
+.tapnote{font-size:11.5px;color:var(--dim2);margin-top:6px}
+.dots{display:flex;gap:5px;margin-top:4px}
+.dots i{width:8px;height:8px;border-radius:50%;background:#2b3a56;display:block}
+.dots i.on{background:var(--accent)}
+.count{text-align:center;font-size:12px;color:var(--dim);margin-top:10px}
+
+/* ===== quiz ===== */
+.qtext{font-size:17px;font-weight:600;margin-bottom:12px;line-height:1.7}
+.qtext .blank{color:var(--accent2);letter-spacing:2px}
 .opt{
   display:block;width:100%;text-align:right;background:var(--card2);border:1px solid var(--line);
-  color:var(--txt);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;margin-bottom:8px
+  color:var(--txt);font:inherit;font-size:15px;padding:12px 14px;border-radius:12px;margin-bottom:8px;cursor:pointer;transition:.12s
 }
-.opt.sel{border-color:var(--accent2)}
-.opt.right{background:#12351f;border-color:var(--accent);color:#b7f7cd}
-.opt.wrong{background:#3a1b22;border-color:var(--bad);color:#ffb4bf}
-.explain{
-  font-size:13px;color:var(--dim);background:#101a2c;border:1px dashed var(--line);
-  border-radius:12px;padding:10px;margin-top:4px
-}
+.opt:hover{border-color:#3d4f70}
+.opt.ok{background:#12331f;border-color:#1f7a44;color:#c8ffd9}
+.opt.no{background:#3a1a1f;border-color:#7f2b35;color:#ffd0d6}
+.opt .k{color:var(--dim2);font-size:12px;margin-inline-end:8px}
+.explain{background:#152238;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:13.5px;color:#cfe0f5;margin-top:6px}
 .explain b{color:var(--accent)}
-input[type=text]{
-  width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);
-  border-radius:12px;padding:13px;font:inherit;font-size:16px
-}
-input[type=text]:focus{outline:none;border-color:var(--accent2)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
-.stat b{display:block;font-size:22px;color:var(--accent2)}
-.stat span{font-size:11px;color:var(--dim)}
-.gwrap{margin-top:12px}
-.gwrap .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-bottom:4px}
-.gwrap .bar{height:8px;background:#243049;border-radius:999px;overflow:hidden}
-.gwrap .bar i{display:block;height:100%;background:var(--accent)}
-table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 16px}
-th,td{border:1px solid var(--line);padding:7px 8px;text-align:right;vertical-align:top}
-th{background:#1c2740;color:var(--accent2);font-size:12px;font-weight:700}
-td.e{text-align:left}
-.sec{font-size:14px;font-weight:700;color:var(--accent);margin:18px 0 6px;border-right:4px solid var(--accent);padding-right:8px}
-.note{font-size:12px;color:var(--dim);background:#101a2c;border-radius:10px;padding:8px;margin:6px 0 12px}
-.badge{display:inline-block;font-size:11px;background:#243049;color:var(--dim);border-radius:6px;padding:1px 6px;margin-inline-start:6px}
-.wrongitem{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;align-items:center}
-.wrongitem .w{font-weight:700}
-.wrongitem .a{font-size:13px;color:var(--dim)}
-.empty{text-align:center;color:var(--dim);padding:30px 10px;font-size:14px}
-.count{font-size:12px;color:var(--dim);text-align:center;margin-top:8px}
 
-body{overflow-x:hidden}
-main{max-width:100%;overflow-x:hidden}
-table{table-layout:fixed}
-td,th{overflow-wrap:anywhere;word-break:break-word}
-.fam{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
-.famT{font-weight:700;color:var(--accent2);font-size:14px;margin-bottom:4px}
-.famR{display:grid;grid-template-columns:56px 1fr;gap:2px 8px;padding:6px 0;border-top:1px dashed #2b3750}
-.famL{font-size:11px;color:var(--dim);align-self:start;padding-top:2px}
-.famA{grid-column:2;font-size:13px;color:#cbd5e1}
-.syn{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
-.syn .w{font-weight:700;font-size:15px}
-.syn .w span{font-size:12px;color:var(--dim);font-weight:400;margin-inline-start:6px}
-.syn .l{font-size:13px;margin-top:4px}
-.syn .l b{color:var(--accent2);font-weight:600}
-.owner{font-size:12.5px;color:var(--gold);font-weight:700;margin-bottom:6px;letter-spacing:.3px}
+/* ===== inputs ===== */
+input[type=text]{
+  width:100%;background:#131d30;border:1px solid var(--line);color:var(--txt);font:inherit;font-size:17px;
+  padding:13px 14px;border-radius:12px;outline:none;direction:ltr;text-align:left
+}
+input[type=text]:focus{border-color:var(--accent2)}
+
+/* ===== stats ===== */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--accent2)}
+.stat span{font-size:11.5px;color:var(--dim)}
+.mbar{height:9px;border-radius:999px;background:#1c2740;overflow:hidden;margin-top:6px}
+.mbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+
+/* ===== tables (book) ===== */
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:100%}
+th,td{padding:9px 10px;border-bottom:1px solid #26324a;text-align:right;vertical-align:top}
+th{background:#182338;color:#bcd0ea;font-size:12px;font-weight:700;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+td.w{font-weight:700;color:#e8f2ff;white-space:nowrap}
+td.p{color:var(--dim2);font-size:11.5px;white-space:nowrap}
+.flag{color:var(--warn);font-size:11px;font-weight:700}
+.bookh{font-size:13px;font-weight:700;color:#9fd4ff;margin:16px 0 8px;padding-inline-start:9px;border-inline-start:3px solid var(--accent2)}
+
+/* ===== exam ===== */
+.timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--gold);font-size:15px}
+.timer.low{color:var(--bad)}
+.result{text-align:center;padding:8px 0}
+.result .pct{font-size:44px;font-weight:800;line-height:1}
+.result .grade{font-size:19px;font-weight:700;margin-top:4px}
+.good{color:var(--accent)} .mid{color:var(--gold)} .lowg{color:var(--bad)}
+
+/* ===== misc ===== */
+.note{background:#221a10;border:1px solid #6b4c1c;color:#ffdca8;border-radius:12px;padding:10px 12px;font-size:12.5px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);background:#16233b;border:1px solid var(--line);
+  color:var(--txt);padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:60;box-shadow:0 10px 30px -12px #000}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.empty{text-align:center;color:var(--dim);padding:26px 10px;font-size:14px}
+.empty .big{font-size:34px;display:block;margin-bottom:8px}
+@media(max-width:420px){
+  .fcard .front{font-size:26px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .stat b{font-size:19px}
+}
 </style>
 </head>
-<body>
 <header>
-  <div class="owner">إنشاء محمد حموده</div>
-  <div class="hrow">
-    <h1>Unit 7 · Part 2 <small>Lesson 3: Paris or Berlin? · Lesson 4: A New Experience</small></h1>
-    <div class="streak" id="streak">★ 0 يوم</div>
+  <div class="hrow wrap">
+    <h1>إنشاء محمد حموده<small id="unitSub">اختر الوحدة</small></h1>
+    <div class="badge" id="streak">★ 0 يوم</div>
   </div>
+  <div class="units wrap" id="unitTabs"></div>
   <div class="pbar"><i id="pbar"></i></div>
 </header>
 
-<main>
-  <div class="chips" id="chips"></div>
+<div class="modes" id="modeBar"></div>
 
-  <section class="view on" id="v-cards">
-    <div class="card" id="card" onclick="flipCard()">
-      <div class="pos" id="cPos">اضغط على الكارت</div>
-      <div class="front" id="cFront">—</div>
-      <div class="back" id="cBack" style="display:none"></div>
-      <div class="hint" id="cHint"></div>
-    </div>
-    <div class="row">
-      <button class="btn ok" onclick="gradeCard(true)">عرفتها ✓</button>
-      <button class="btn no" onclick="gradeCard(false)">مش عارفها ✗</button>
-    </div>
-    <div class="row">
-      <button class="btn ghost" onclick="flipCard()">اقلب الكارت</button>
-      <button class="btn ghost" onclick="toggleDir()" id="dirBtn">الاتجاه: إنجليزي ← عربي</button>
-    </div>
-    <div class="count" id="cardCount"></div>
-  </section>
-
-  <section class="view" id="v-quiz">
-    <div class="qbox">
-      <div class="qtext" id="qText">—</div>
-      <div id="qOpts"></div>
-      <div class="explain" id="qExp" style="display:none"></div>
-    </div>
-    <div class="row"><button class="btn" onclick="nextQuiz()">السؤال اللي بعده ›</button></div>
-    <div class="count" id="quizCount"></div>
-  </section>
-
-  <section class="view" id="v-write">
-    <div class="qbox">
-      <div class="qtext" id="wText">—</div>
-      <input type="text" id="wIn" placeholder="اكتب الإجابة هنا" autocomplete="off" autocapitalize="off" spellcheck="false">
-      <div class="row">
-        <button class="btn ok" onclick="checkWrite()">صحّح</button>
-        <button class="btn ghost" onclick="showWrite()">شوف الإجابة</button>
-      </div>
-      <div class="explain" id="wExp" style="display:none"></div>
-    </div>
-    <div class="row"><button class="btn" onclick="nextWrite()">اللي بعده ›</button></div>
-    <div class="count" id="writeCount"></div>
-  </section>
-
-  <section class="view" id="v-wrong">
-    <div id="wrongList"></div>
-    <div class="row"><button class="btn" onclick="reviewWrong()">راجع اللي غلطت فيه ›</button></div>
-    <div class="row"><button class="btn ghost" onclick="clearWrong()">فضّي القائمة</button></div>
-  </section>
-
-  <section class="view" id="v-stats">
-    <div class="grid2">
-      <div class="stat"><b id="sTotal">0</b><span>كلمة في الملف</span></div>
-      <div class="stat"><b id="sSeen">0</b><span>اتعرفت عليها</span></div>
-      <div class="stat"><b id="sAcc">0%</b><span>نسبة الإجابات الصح</span></div>
-      <div class="stat"><b id="sWrong">0</b><span>كلمات محتاجة مراجعة</span></div>
-    </div>
-    <div class="sec">التقدم في كل مجموعة</div>
-    <div id="sGroups"></div>
-    <div class="sec">الشاشة المرجعية</div>
-    <div class="row"><button class="btn ghost" onclick="switchView('v-book')">افتح جدول الكتاب كامل</button></div>
-  </section>
-
-  <section class="view" id="v-book">
-    <div class="sec">Key Vocabulary</div>
-    <table id="tKey"></table>
-    <div class="sec">Vocabulary on Reading &amp; Listening Texts</div>
-    <table id="tRead"></table>
-    <div class="sec">Phrases, Expressions &amp; Idioms</div>
-    <table id="tPhr"></table>
-    <div class="sec">Prepositions</div>
-    <table id="tPrep"></table>
-    <div class="sec">Derivatives</div>
-    <table id="tDer"></table>
-    <div class="sec">Examples</div>
-    <div id="exBox"></div>
-    <div class="sec">Words, Synonyms &amp; Antonyms</div>
-    <table id="tSyn"></table>
-    <div class="sec">Vocabulary Checkpoint 1</div>
-    <div id="cpBox"></div>
-  </section>
-</main>
-
-<nav>
-  <button class="on" data-v="v-cards" onclick="switchView('v-cards')"><span>▤</span>كروت</button>
-  <button data-v="v-quiz" onclick="switchView('v-quiz')"><span>✓</span>تست</button>
-  <button data-v="v-write" onclick="switchView('v-write')"><span>✎</span>كتابة</button>
-  <button data-v="v-wrong" onclick="switchView('v-wrong')"><span>↻</span>الغلط</button>
-  <button data-v="v-stats" onclick="switchView('v-stats')"><span>▦</span>إحصائيات</button>
-</nav>
-
+<main id="main"></main>
+<div class="toast" id="toast"></div>
 <script>
-/* ================= DATA ================= */
-const KEY = [
- ["board","يركب طائرة","(v) (ed)"],
- ["navigate","يتنقل/يبحر","(v) (d)"],
- ["phrase","عبارة","(n)"],
- ["ramen","رامين (أكلة يابانية)","(n)"]
-];
-const READ = [
- ["alarm","إنذار","(n)"],
- ["hand over","يسلم","(v) (ed)"],
- ["reduce","يقلل","(v) (d)"],
- ["attendant","مرافق/عامل/موظف","(n)"],
- ["invitation","دعوة","(n)"],
- ["reroute","يعيد التوجيه","(v) (d)"],
- ["basic","أساسي","(adj)"],
- ["luggage","أمتعة","(n)"],
- ["shine","تسطع/تلمع","(v)"],
- ["challenging","متحدي/صعب","(adj)"],
- ["mistakenly","عن طريق الخطأ","(adv)"],
- ["sign","علامة/إشارة/لافتة","(n) (v) (ed)"],
- ["checklist","قائمة مرجعية","(n)"],
- ["notice","ملاحظة/يلاحظ","(n) (v) (d)"],
- ["size","حجم/مقاس","(n)"],
- ["cleanliness","النظافة","(n)"],
- ["observation","ملاحظة","(n)"],
- ["staff","طاقم العمل","(n)"],
- ["confusion","ارتباك","(n)"],
- ["organization","تنظيم","(n)"],
- ["steal","يسرق","(v)"],
- ["embarrassed","محرج","(adj)"],
- ["overwhelming","غامر/مرهق","(adj)"],
- ["stress","توتر","(n)"],
- ["emphasize","يؤكد على","(v) (d)"],
- ["preparation","تحضير/تجهيز","(n)"],
- ["system","نظام","(n)"],
- ["error","خطأ","(n)"],
- ["promotion","ترقية","(n)"],
- ["taste","مذاق/يتذوق","(n) (v) (d)"],
- ["essentials","ضروريات","(n)"],
- ["queue","طابور/يقف في طابور","(n) (v) (d)"],
- ["travel guide","دليل سفر سياحي","(n)"],
- ["facilitate","يسهل/ييسر","(v) (d)"],
- ["reassure","يطمئن","(v) (d)"],
- ["traveler","مسافر","(n)"]
-];
-const PHR = [
- ["change someone's view","يغيّر وجهة نظر شخص",""],
- ["from all over the world","من جميع أنحاء العالم",""],
- ["make traveling easier","يسهل السفر",""],
- ["experience ... in person","يجرب ... شخصيًا",""],
- ["in the rush","في عجلة من أمرنا",""],
- ["stay healthy","يحافظ على الصحة",""]
-];
-const PREP = [
- ["come over","يمر",""],
- ["go back","يرجع",""],
- ["go off","ينطلق",""]
-];
-const DER = [
- ["attend","يحضر/يهتم بـ","(v)"],
- ["attendance","حضور","(n)"],
- ["attentive","منتبه/متيقظ","(adj)"],
- ["emphasis","تأكيد","(n)"],
- ["emphatic","مؤكد/حاسم","(adj)"],
- ["facilitation","تيسير","(n)"],
- ["facilitator","ميسر","(n)"],
- ["facilitative","ميسر","(adj)"],
- ["navigation","ملاحة","(n)"],
- ["navigator","ملاح","(n)"],
- ["navigable","ملاحي/صالح للملاحة","(adj)"],
- ["observe","يلاحظ/يراقب","(v)"],
- ["observer","مراقب","(n)"],
- ["observant","مراقب/دقيق الملاحظة","(adj)"],
- ["promote","يرقى/يعزز","(v)"],
- ["promoter","مروّج","(n)"],
- ["promotional","ترويجي","(adj)"],
- ["reduction","تخفيض","(n)"],
- ["reductive","اختزالي","(adj)"],
- ["reducible","قابل للاختزال/التبسيط","(adj)"]
-];
-/* word, arabic of word, synonym(s), antonym(s), arabic of synonym, arabic of antonym */
-const SYN = [
- ["challenging","متحدي/صعب","difficult/tough/hard","easy/simple","صعب/متحدي","سهل/بسيط"],
- ["emphasize","يؤكد على","highlight/stress","downplay/minimize","يبرز/يؤكد","يقلل من أهمية"],
- ["facilitate","يسهل/ييسر","assist/ease","hinder/obstruct","يساعد/يسهل","يعرقل/يعوق"],
- ["navigate","يتنقل/يبحر","steer/guide","misdirect/mislead","يوجه/يقود","يضلل"],
- ["organization","تنظيم","arrangement/planning","disorganization/disorder","ترتيب/تخطيط","فوضى/اضطراب"],
- ["overwhelming","غامر/مرهق","overpowering/stressful","slight/negligible","طاغي/مرهق","طفيف/لا يُذكر"],
- ["reduce","يقلل","decrease/diminish","increase/raise","يقلل/ينقص","يزيد/يرفع"],
- ["stress","توتر","pressure/anxiety","calmness/relaxation","ضغط/قلق","هدوء/استرخاء"]
-];
-const EXAMPLES = [
- ["From my window, I like to <b>observe</b> the birds building their nest in the tree.","(v)"],
- ["The scientist's discovery was based on careful <b>observation</b> over many months.","(n)"],
- ["An <b>observant</b> traveler will notice the small details that make each culture unique.","(adj)"]
-];
-const CHECKPOINT = [
- {q:"First-class passengers may ______ the plane before economy passengers.",o:["check","board","depart","enjoy"],a:1,w:"board = يركب الطائرة. ركاب الدرجة الأولى بيركبوا الطيارة قبل الاقتصادية."},
- {q:"The tourists struggled to ______ the crowded metro system in London.",o:["navigate","notice","represent","respond"],a:0,w:"navigate = يتنقل/يبحر في مكان. navigate the metro = يعرف يتنقل في المترو."},
- {q:"The interviewer said that the ______ salary didn't include bonuses or other benefits.",o:["rich","extra","minor","basic"],a:3,w:"basic = أساسي. الراتب الأساسي مش شامل الحوافز (bonuses)."},
- {q:"I felt ______ when my credit card was declined at the supermarket.",o:["confident","overwhelming","embarrassed"],a:2,w:"embarrassed = محرج. (الاختيار d مقطوع في الصورة)"}
-];
+/* ============================================================
+   DATA — كل وحدة منفصلة تمامًا: كلماتها، جروباتها، اختباراتها، نتايجها
+   المصدر: كتاب الوزارة — Unit 7 Part 2 (Lessons 3&4) و Unit 8 Part 1 (Lessons 1&2)
+   ============================================================ */
 
-/* ================= BUILD ================= */
-const GROUPS=[
- {id:'key', name:'Key Vocabulary', rows:KEY},
- {id:'read', name:'Reading & Listening', rows:READ},
- {id:'phr', name:'Phrases &amp; Idioms', rows:PHR},
- {id:'prep', name:'Prepositions', rows:PREP},
- {id:'der', name:'Derivatives', rows:DER}
-];
-const ITEMS=[];
-GROUPS.forEach(g=>g.rows.forEach(r=>ITEMS.push({id:g.id+':'+r[0],en:r[0],ar:r[1],pos:r[2],g:g.id,kind:'w'})));
-SYN.forEach(r=>ITEMS.push({id:'syn:'+r[0],en:r[0],ar:r[1],pos:'',g:'syn',kind:'syn',syn:r[2],ant:r[3],synAr:r[4],antAr:r[5]}));
-const ALLGROUPS=GROUPS.concat([{id:'syn',name:'Synonyms & Antonyms'}]);
-const GNAME={};ALLGROUPS.forEach(g=>GNAME[g.id]=g.name);
+const U7 = {
+  id:'u7',
+  tab:'Unit 7', tab2:'Part 2 · Lessons 3 & 4',
+  title:'Unit 7 · Part 2',
+  groups:[
+    {id:'key', name:'Key Vocabulary', items:[
+      ["board","يركب طائرة","(v) (ed)"],
+      ["navigate","يتنقل/يبحر","(v) (d)"],
+      ["phrase","عبارة","(n)"],
+      ["ramen","رامين (أكلة يابانية)","(n)"]
+    ]},
+    {id:'read', name:'Reading & Listening', items:[
+      ["alarm","إنذار","(n)"],
+      ["hand over","يسلم","(v) (ed)"],
+      ["reduce","يقلل","(v) (d)"],
+      ["attendant","مرافق/عامل/موظف","(n)"],
+      ["invitation","دعوة","(n)"],
+      ["reroute","يعيد التوجيه","(v) (d)"],
+      ["basic","أساسي","(adj)"],
+      ["luggage","أمتعة","(n)"],
+      ["shine","تسطع/تلمع","(v)"],
+      ["challenging","متحدي/صعب","(adj)"],
+      ["mistakenly","عن طريق الخطأ","(adv)"],
+      ["sign","علامة/إشارة/لافتة","(n) (v) (ed)"],
+      ["checklist","قائمة مرجعية","(n)"],
+      ["notice","ملاحظة/يلاحظ","(n) (v) (d)"],
+      ["size","حجم/مقاس","(n)"],
+      ["cleanliness","النظافة","(n)"],
+      ["observation","ملاحظة","(n)"],
+      ["staff","طاقم العمل","(n)"],
+      ["confusion","ارتباك","(n)"],
+      ["organization","تنظيم","(n)"],
+      ["steal","يسرق","(v)"],
+      ["embarrassed","محرج","(adj)"],
+      ["overwhelming","غامر/مرهق","(adj)"],
+      ["stress","توتر","(n)"],
+      ["emphasize","يؤكد على","(v) (d)"],
+      ["preparation","تحضير/تجهيز","(n)"],
+      ["system","نظام","(n)"],
+      ["error","خطأ","(n)"],
+      ["promotion","ترقية","(n)"],
+      ["taste","مذاق/يتذوق","(n) (v) (d)"],
+      ["essentials","ضروريات","(n)"],
+      ["queue","طابور/يقف في طابور","(n) (v) (d)"],
+      ["travel guide","دليل سفر سياحي","(n)"],
+      ["facilitate","يسهل/ييسر","(v) (d)"],
+      ["reassure","يطمئن","(v) (d)"],
+      ["traveler","مسافر","(n)"]
+    ]},
+    {id:'phr', name:'Phrases & Idioms', items:[
+      ["change someone's view","يغيّر وجهة نظر شخص",""],
+      ["from all over the world","من جميع أنحاء العالم",""],
+      ["make traveling easier","يسهل السفر",""],
+      ["experience ... in person","يجرب ... شخصيًا",""],
+      ["in the rush","في عجلة من أمرنا",""],
+      ["stay healthy","يحافظ على الصحة",""]
+    ]},
+    {id:'prep', name:'Prepositions', items:[
+      ["come over","يمر",""],
+      ["go back","يرجع",""],
+      ["go off","ينطلق",""]
+    ]},
+    {id:'der', name:'Derivatives', items:[
+      ["attend","يحضر/يهتم بـ","(v)"],
+      ["attendance","حضور","(n)"],
+      ["attentive","منتبه/متيقظ","(adj)"],
+      ["emphasis","تأكيد","(n)"],
+      ["emphatic","مؤكد/حاسم","(adj)"],
+      ["facilitation","تيسير","(n)"],
+      ["facilitator","ميسر","(n)"],
+      ["facilitative","ميسر","(adj)"],
+      ["navigation","ملاحة","(n)"],
+      ["navigator","ملاح","(n)"],
+      ["navigable","ملاحي/صالح للملاحة","(adj)"],
+      ["observe","يلاحظ/يراقب","(v)"],
+      ["observer","مراقب","(n)"],
+      ["observant","مراقب/دقيق الملاحظة","(adj)"],
+      ["promote","يرقى/يعزز","(v)"],
+      ["promoter","مروّج","(n)"],
+      ["promotional","ترويجي","(adj)"],
+      ["reduction","تخفيض","(n)"],
+      ["reductive","اختزالي","(adj)"],
+      ["reducible","قابل للاختزال/التبسيط","(adj)"]
+    ]}
+  ],
+  /* word, arabic, synonym, antonym, arabic of synonym, arabic of antonym */
+  syn:[
+    ["challenging","متحدي/صعب","difficult/tough/hard","easy/simple","صعب/متحدي","سهل/بسيط"],
+    ["emphasize","يؤكد على","highlight/stress","downplay/minimize","يبرز/يؤكد","يقلل من أهمية"],
+    ["facilitate","يسهل/ييسر","assist/ease","hinder/obstruct","يساعد/يسهل","يعرقل/يعوق"],
+    ["navigate","يتنقل/يبحر","steer/guide","misdirect/mislead","يوجه/يقود","يضلل"],
+    ["organization","تنظيم","arrangement/planning","disorganization/disorder","ترتيب/تخطيط","فوضى/اضطراب"],
+    ["overwhelming","غامر/مرهق","overpowering/stressful","slight/negligible","طاغي/مرهق","طفيف/لا يُذكر"],
+    ["reduce","يقلل","decrease/diminish","increase/raise","يقلل/ينقص","يزيد/يرفع"],
+    ["stress","توتر","pressure/anxiety","calmness/relaxation","ضغط/قلق","هدوء/استرخاء"]
+  ],
+  families:[],
+  examples:[
+    ["From my window, I like to <b>observe</b> the birds building their nest in the tree.","(v)"],
+    ["The scientist's discovery was based on careful <b>observation</b> over many months.","(n)"],
+    ["An <b>observant</b> traveler will notice the small details that make each culture unique.","(adj)"]
+  ],
+  checkpoint:[
+    {q:"First-class passengers may ______ the plane before economy passengers.",o:["check","board","depart","enjoy"],a:1,w:"board = يركب الطائرة. ركاب الدرجة الأولى بيركبوا الطيارة قبل الاقتصادية."},
+    {q:"The tourists struggled to ______ the crowded metro system in London.",o:["navigate","notice","represent","respond"],a:0,w:"navigate = يتنقل/يبحر في مكان. navigate the metro = يعرف يتنقل في المترو."},
+    {q:"The interviewer said that the ______ salary didn't include bonuses or other benefits.",o:["rich","extra","minor","basic"],a:3,w:"basic = أساسي. الراتب الأساسي مش شامل الحوافز (bonuses)."},
+    {q:"I felt ______ when my credit card was declined at the supermarket.",o:["confident","overwhelming","embarrassed","pleasant"],a:2,w:"embarrassed = محرج. (الاختيار d مش مقروء في الصورة الأصلية، فحطينا احتمال مناسب للسياق)"}
+  ],
+  sentences:[
+    {s:"First-class passengers may ______ the plane before economy passengers.",a:"board"},
+    {s:"The tourists struggled to ______ the crowded metro system in London.",a:"navigate"},
+    {s:"The airline lost my ______ at the airport.",a:"luggage"},
+    {s:"Read the ______ before you pack your bags.",a:"checklist"},
+    {s:"He ______ took the wrong suitcase at the airport.",a:"mistakenly"},
+    {s:"The staff tried to ______ the nervous passengers.",a:"reassure"},
+    {s:"There was a long ______ at the check-in desk.",a:"queue"},
+    {s:"Travel apps make traveling ______.",a:"easier"},
+    {s:"We left in the ______ to catch the train.",a:"rush"},
+    {s:"People come from all over the ______ to visit the museum.",a:"world"},
+    {s:"When the plane took off, the lights went ______.",a:"off"},
+    {s:"She promised to come ______ after work.",a:"over"},
+    {s:"I have to go ______ home before dark.",a:"back"},
+    {s:"The app helped us ______ the trip after the delay.",a:"reroute"}
+  ]
+};
 
-/* ================= STATE ================= */
-const LS='u7p2_vocab_v1';
-let S={stats:{},wrong:[],R:0,W:0,streak:0,last:''};
-try{const raw=localStorage.getItem(LS);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
-function save(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
-function st(id){if(!S.stats[id])S.stats[id]={s:0,r:0,w:0};return S.stats[id];}
-function today(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
-function touchDay(){
-  const t=today();if(S.last===t)return;
-  const y=new Date();y.setDate(y.getDate()-1);
-  const yd=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();
-  S.streak=(S.last===yd)?(S.streak+1):1;S.last=t;save();
-}
-function record(id,ok){
-  touchDay();const x=st(id);x.s++;
-  if(ok){x.r++;S.R++;const i=S.wrong.indexOf(id);if(i>-1)S.wrong.splice(i,1);}
-  else{x.w++;S.W++;if(S.wrong.indexOf(id)<0)S.wrong.push(id);}
-  save();refreshTop();
-}
+const U8 = {
+  id:'u8',
+  tab:'Unit 8', tab2:'Part 1 · Lessons 1 & 2',
+  title:'Unit 8 · Part 1',
+  groups:[
+    {id:'key', name:'Key Vocabulary', items:[
+      ["confluence","ملتقى/التقاء/مصب","(n)"],
+      ["fertile soil","تربة خصبة","(n)"],
+      ["foundation","أساس/مؤسسة","(n)"],
+      ["geographical","جغرافي","(adj)"],
+      ["irrigation system","نظام ري","(n)"],
+      ["legal code","مدونة/نظام قانوني","(n)"],
+      ["maritime","بحري","(adj)"],
+      ["peninsula","شبه جزيرة","(n)"],
+      ["scribe","كاتب/ناسخ (مهنة قديمة)","(n)","!"],
+      ["strategically","استراتيجيا","(adv)"],
+      ["ziggurat","زقورة (معبد هرمي)","(n)","!"]
+    ]},
+    {id:'read', name:'Reading & Listening', items:[
+      ["abundant","وافر","(adj)"],
+      ["access","مدخل/سبيل/يصل","(n) (v) (ed)"],
+      ["achievement","إنجاز","(n)"],
+      ["advantage","ميزة","(n)"],
+      ["agricultural","زراعي","(adj)"],
+      ["almost","تقريبا","(adv)"],
+      ["astronomer","عالم فلك","(n)"],
+      ["Babylon","بلاد بابل","(n)"],
+      ["barren","جدباء/غير خصبة","(adj)"],
+      ["base","أساس","(n)"],
+      ["beyond","ما وراء","(adv)"],
+      ["blessed","مبارك","(adj)"],
+      ["campaign","حملة","(n)"],
+      ["chart","مخطط/يرسم/يخطط","(n) (v) (ed)"],
+      ["civilization","حضارة","(n)"],
+      ["connect","يربط/يصل","(v) (ed)"],
+      ["continent","قارة","(n)"],
+      ["convince","يقنع","(v) (d)"],
+      ["create","يبتكر/يبدع/ينتج","(v) (d)"],
+      ["crossroads","تقاطع طريق/ملتقى","(n)"],
+      ["crucial","حاسم","(adj)"],
+      ["culture","ثقافة","(n)"],
+      ["drainage","صرف (زراعي/صحي)","(n)"],
+      ["eliminate","يمحو/يزيل","(v) (d)"],
+      ["equally","بالتساوي","(adv)"],
+      ["Euphrates","نهر الفرات","(n)"],
+      ["feature","سمة/خاصية","(n)"],
+      ["fertilizer","سماد","(n)"],
+      ["flow","تدفق/يتدفق","(n) (v) (ed)"],
+      ["gateway","معبر/بوابة","(n)"],
+      ["generation","جيل","(n)"],
+      ["global","عالمي","(adj)"],
+      ["grain","حبوب","(n)"],
+      ["groundwork","عمل أساسي/أساس","(n)"],
+      ["historical","تاريخي","(adj)"],
+      ["impressive","مؤثر/مبهر","(adj)"],
+      ["justice","عدالة","(n)"],
+      ["lengthy","مطول","(adj)"],
+      ["lifeline","شريان حياة","(n)"],
+      ["location","موقع","(n)"],
+      ["mainland","اليابسة/البر الرئيسي","(n)"],
+      ["major","رئيسي","(adj)"],
+      ["Mediterranean Sea","البحر المتوسط","(n)"],
+      ["Mesopotamia","بلاد الرافدين","(n)"],
+      ["Middle East","الشرق الأوسط","(n)"],
+      ["mighty","عظيم/مهيب","(adj)"],
+      ["migration","هجرة","(n)"],
+      ["name","اسم/يسمى","(n) (v) (d)"],
+      ["network","شبكة","(n)"],
+      ["paradise","جنة","(n)"],
+      ["physical","مادي/جسدي","(adj)"],
+      ["position","موضع","(n)"],
+      ["positioning","تموضع/تحديد وضع","(n)"],
+      ["power","قوة","(n)"],
+      ["productive","مثمر/إنتاجي","(adj)","!"],
+      ["provide","؟ (المعنى مقطوع في الصورة)","(v) (d)","!"],
+      ["real","حقيقي","(adj)","!"],
+      ["record","سجل/يسجل","(n) (v) (ed)"],
+      ["region","منطقة","(n)","!"],
+      ["reign","عهد/فترة حكم","(n)"],
+      ["related","مرتبط","(adj)"],
+      ["remarkable","بارز/مميز","(adj)","!"],
+      ["revolutionize","يحدث ثورة","(v) (d)"],
+      ["route","طريق","(n)"],
+      ["royal","ملكي","(adj)"],
+      ["ruins","بقايا/أطلال/آثار","(n)"],
+      ["ruler","حاكم","(n)"],
+      ["serve","يخدم/يقوم بـ","(v) (d)"],
+      ["shipping","شحن","(n)"],
+      ["similarity","تشابه","(n)"],
+      ["store","مخزن/محل/يخزن","(n) (v) (d)"],
+      ["strategic","استراتيجي","(adj)"],
+      ["stream","نهر/مجري ماء","(n)"],
+      ["surface","سطح","(n)"],
+      ["surround","يحيط بـ","(v) (ed)"],
+      ["terrace","شرفة","(n)"],
+      ["territory","أرض/منطقة","(n)"],
+      ["Tigris","نهر دجلة","(n)"],
+      ["trade","تجارة/يتاجر","(n) (v) (d)"],
+      ["unique","فريد/مميز","(adj)"],
+      ["worship","عبادة/يعبد","(n) (v) (ed)"]
+    ]},
+    {id:'phr', name:'Phrases & Idioms', items:[
+      ["keep records","يحافظ على سجلات",""],
+      ["make ... unique","يجعل ... فريدًا",""],
+      ["play a role","يلعب دورًا",""],
+      ["lay the foundation for","يضع الأساس لـ",""],
+      ["offer advantages","يقدم مزايا",""],
+      ["serve as a bridge","يعمل بمثابة جسر",""]
+    ]},
+    {id:'prep', name:'Prepositions', items:[
+      ["access to","مدخل/وصول إلى",""],
+      ["focus on","يركز على",""],
+      ["gateway for","ممر لـ",""],
+      ["important for","مهم لـ",""],
+      ["proud of","فخور بـ",""],
+      ["related to","مرتبط بـ",""],
+      ["situated at","واقع في",""],
+      ["trade with","يتاجر مع",""],
+      ["use of","استخدام لـ",""]
+    ]},
+    {id:'coll', name:'Collocations', items:[
+      ["clay tablets","ألواح طينية",""],
+      ["cultural exchange","تبادل ثقافي",""],
+      ["hanging gardens","الحدائق المعلقة",""],
+      ["meeting point","نقطة التقاء",""],
+      ["natural bridge","جسر طبيعي",""],
+      ["set of laws","مجموعة قوانين",""],
+      ["temple tower","برج معبد",""],
+      ["water supply","إمدادات مياه",""]
+    ]},
+    {id:'der', name:'Derivatives', items:[
+      ["access","يصل إلى","(v)"],
+      ["access","وصول","(n)"],
+      ["accessible","متاح/يمكن الوصول اليه","(adj)"],
+      ["connect","يصل","(v)"],
+      ["connection","اتصال","(n)"],
+      ["connector","موصل","(n)"],
+      ["connected","متصل","(adj)"],
+      ["create","ينشئ","(v)"],
+      ["creation","إبداع","(n)"],
+      ["creator","مبدع","(n)"],
+      ["creative","مبدع","(adj)"],
+      ["eliminate","يزيل","(v)"],
+      ["elimination","إزالة","(n)"],
+      ["eliminative","مزيل","(adj)"],
+      ["eliminated","مزال","(adj)"]
+    ]}
+  ],
+  syn:[
+    ["confluence","ملتقى/التقاء","gathering/meeting","divergence/isolation","تجمع/لقاء","تباعد/انعزال"],
+    ["convince","يقنع","persuade/assure","dissuade/discourage","يقنع/يطمئن","يصرف عن/يثبط"],
+    ["crucial","حاسم","critical/vital/essential","insignificant/unimportant","حاسم/ضروري","غير مهم/تافه"],
+    ["eliminate","يحذف/يزيل","remove/terminate","include/add/retain","يحذف/ينهي","يشمل/يضيف/يحتفظ بـ"],
+    ["foundation","أساس","base/groundwork","collapse/ruin","أساس/عمل أساسي","انهيار/أطلال"],
+    ["impressive","مبهر","inspiring/admirable","dull/uninspiring","ملهم/رائع","ممل/غير ملهم"],
+    ["major","رئيسي","significant/important","minor/insignificant","مهم/رئيسي","ثانوي/أقل أهمية"],
+    ["physical","مادي/جسماني","material/bodily/corporal","non-physical/spiritual","مادي/جسدي","غير مادي/روحي"],
+    ["provide","يزود","supply/equip/give","withhold/deprive","يزود/يمنح","يمنع/يحرم"],
+    ["related","مرتبط","connected/linked","unrelated/unconnected","مرتبط/متصل","غير مرتبط/غير متصل"],
+    ["similarity","تشابه","resemblance/likeness","difference/contrast","تشابه/مشابهة","اختلاف/تباين"],
+    ["surround","يحيط","enclose/circle","release/free","يحيط/يدور حول","يطلق/يحرر"],
+    ["unique","فريد","distinctive/special","common/ordinary","مميز/خاص","شائع/عادي"]
+  ],
+  families:[
+    {base:"impress", cells:[["v","impress","—"],["n","impression","انطباع"],["adj","impressive","؟ غير مقروء"],["adj","impressed","؟ غير مقروء"]]},
+    {base:"migrate", cells:[["v","migrate","—"],["n","migration","هجرة"],["n","migrant","مهاجر"],["adj","migratory","مهاجر/متنقل"]]},
+    {base:"produce", cells:[["v","produce","ينتج"],["n","production","إنتاج"],["n","producer","منتج"],["n","product","منتج"],["n","productivity","إنتاجية"],["adj","productive","منتج/مثمر"]]},
+    {base:"record", cells:[["v","record","يسجل"],["n","record","سجل"],["n","recording","تسجيل"],["n","recorder","مسجل"],["adj","recorded","مسجل"]]},
+    {base:"revolutionize", cells:[["v","revolutionize","يحدث ثورة"],["n","revolution","ثورة"],["adj","revolutionary","ثوري"]]},
+    {base:"serve", cells:[["v","serve","يخدم"],["n","service","خدمة"],["n","servant","خادم"],["adj","serviceable","قابل للاستخدام/خدوم"]]},
+    {base:"surround", cells:[["v","surround","يحيط بـ"],["n","surroundings","البيئة المحيطة"],["adj","surrounding","محيط"]]}
+  ],
+  examples:[
+    ["The new airport design will surely <b>impress</b> visitors.","(v)"],
+    ["She made a good <b>impression</b> during her job interview.","(n)"],
+    ["The view from the top of the mountain was truly <b>impressive</b>.","(adj)"],
+    ["My friend was <b>impressed</b> by my quick problem-solving skills.","(adj)"]
+  ],
+  checkpoint:[
+    {q:"Many coastal cities depend heavily on ______ trade for their economic prosperity.",o:["agricultural","maritime","land","mining"],a:1,w:"maritime = بحري. maritime trade = التجارة البحرية، وهي اللي بتعتمد عليها المدن الساحلية."},
+    {q:"The Sinai ______ connects Africa and Asia and is bordered by two arms of the Red Sea.",o:["Canal","lake","Island","Peninsula"],a:3,w:"Peninsula = شبه جزيرة. سيناء شبه جزيرة بين خليجي السويس والعقبة."},
+    {q:"The atlas provides detailed ______ information about all continents and countries of the world.",o:["geographical","biographical","physical","technological"],a:0,w:"geographical = جغرافي. الأطلس بيدي معلومات جغرافية عن القارات والدول."},
+    {q:"Egypt is ______ positioned between three continents, making it historically important for trade.",o:["unfortunately","dangerously","strategically","poorly"],a:2,w:"strategically = استراتيجيا. strategicaly positioned = موقعها استراتيجي بين ٣ قارات."},
+    {q:"According to the rules, all employees need a security card to gain ______ to the building after hours.",o:["access","migration","shipping","departure"],a:0,w:"access = مدخل/وصول. gain access to = يقدر يدخل. والفعل بيتعدى بـ to."},
+    {q:"The movie crew explored several sites before choosing the final ______ for shooting.",o:["position","location","situation","invention"],a:1,w:"location = موقع/مكان. final location = المكان النهائي للتصوير."},
+    {q:"The artist created a/an ______ portrait that captured every detail of the actor's face.",o:["simple","ordinary","remarkable","crucial"],a:2,w:"remarkable = بارز/مميز. البورتريه اللي بيلتقط كل التفاصيل يبقى مميز."},
+    {q:"A ______ is a natural flow of water that moves across the land and is narrower than a river.",o:["sea","peninsula","well","stream"],a:3,w:"stream = نهر/مجري ماء أصغر من النهر (narrower than a river)."}
+  ],
+  sentences:[
+    {s:"Many coastal cities depend heavily on ______ trade for their economic prosperity.",a:"maritime"},
+    {s:"The Sinai ______ connects Africa and Asia.",a:"Peninsula"},
+    {s:"Egypt is ______ positioned between three continents.",a:"strategically"},
+    {s:"All employees need a security card to gain ______ to the building.",a:"access"},
+    {s:"A ______ is a natural flow of water that is narrower than a river.",a:"stream"},
+    {s:"The atlas gives detailed ______ information about every country.",a:"geographical"},
+    {s:"The movie crew chose the final ______ for shooting.",a:"location"},
+    {s:"Students should focus ______ their weak points before the exam.",a:"on"},
+    {s:"The old city gate was a gateway ______ traders from the east.",a:"for"},
+    {s:"Sleep is important ______ memory and concentration.",a:"for"},
+    {s:"She was proud ______ her brother's success.",a:"of"},
+    {s:"The temple is related ______ the king's religious beliefs.",a:"to"},
+    {s:"The village is situated ______ the foot of the mountain.",a:"at"},
+    {s:"Egypt traded ______ many countries in the ancient world.",a:"with"},
+    {s:"The doctor explained the use ______ clay tablets in medicine.",a:"of"},
+    {s:"The Babylonians wrote on clay ______.",a:"tablets"},
+    {s:"The hanging ______ of Babylon were one of the wonders of the world.",a:"gardens"},
+    {s:"The two cities agreed on a set of ______.",a:"laws"},
+    {s:"The temple ______ was the highest building in the city.",a:"tower"},
+    {s:"Farmers built a canal to improve the water ______.",a:"supply"},
+    {s:"The rocks formed a natural ______ across the valley.",a:"bridge"},
+    {s:"The market was a meeting ______ for traders from many regions.",a:"point"},
+    {s:"Trade brought cultural ______ between Egypt and its neighbours.",a:"exchange"},
+    {s:"Ancient scribes had to keep ______ of everything the king ordered.",a:"records"},
+    {s:"The Nile played a ______ in Egypt's agriculture.",a:"role"},
+    {s:"The river helped lay the ______ for a great civilization.",a:"foundation"},
+    {s:"Living near the river offered many ______.",a:"advantages"},
+    {s:"The Nile brought ______ soil to the land every year.",a:"fertile"},
+    {s:"Ancient Egypt was a ______ of great achievements.",a:"civilization"},
+    {s:"Hammurabi was a powerful ______ of Babylon.",a:"ruler"},
+    {s:"Travellers visited the ______ of Babylon for centuries.",a:"ruins"},
+    {s:"The country's ______ position made it a centre of trade.",a:"strategic"},
+    {s:"Farmers used an irrigation ______ to water their fields.",a:"system"},
+    {s:"The walls ______ the whole city.",a:"surround"},
+    {s:"Trade was an important ______ of life in ancient cities.",a:"feature"}
+  ]
+};
 
-/* ================= HELPERS ================= */
-function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const UNITS = [U7, U8];
+(function(){
+'use strict';
+
+/* ================= tiny helpers ================= */
+const $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function normEn(s){ return (s||'').toLowerCase().replace(/[’']/g,"'").replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim(); }
 function normAr(s){
   return (s||'').replace(/[\u064B-\u0652\u0670\u0640]/g,'')
-   .replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
-   .replace(/[\u060C\u061B.,!?؟\/\\()\[\]\-–—'"]/g,' ')
-   .replace(/\s+/g,' ').trim();
+    .replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+    .replace(/[\u060C\u061B.,!?؟\/\\()\[\]\-–—'"]/g,' ').replace(/\s+/g,' ').trim();
 }
-function normEn(s){return (s||'').toLowerCase().replace(/\([^)]*\)/g,' ').replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim();}
-function alts(s){return (s||'').split(/[\/]|\s\.\.\.\s/).map(x=>x.trim()).filter(Boolean);}
-function matchAr(user,answer){
-  const u=normAr(user);if(!u)return false;
-  const list=[normAr(answer)].concat(alts(answer).map(normAr));
-  return list.some(a=>a&&(a===u||(u.length>=4&&a.indexOf(u)===0)||(a.length>=4&&u.indexOf(a)===0)));
+function alts(s){ return (s||'').split(/[\/]|\s\.\.\.\s/).map(function(x){return x.trim();}).filter(Boolean); }
+function matchEn(user, answer){
+  const u = normEn(user); if(!u) return false;
+  const list = [normEn(answer)].concat(alts(answer).map(normEn));
+  return list.some(function(a){ return a && (a===u || (u.length>=4 && a.indexOf(u)===0) || (a.length>=4 && u.indexOf(a)===0)); });
 }
-function matchEn(user,answer){
-  const u=normEn(user);if(!u)return false;
-  const list=[normEn(answer)].concat(alts(answer).map(normEn));
-  return list.some(a=>a&&(a===u||(u.length>=4&&a.indexOf(u)===0)));
-}
-function posLabel(p){return p?p.replace(/[()]/g,'').toUpperCase():'';}
+function posLabel(p){ return (p||'').replace(/[()]/g,'').replace(/\s+/g,' ').trim().toUpperCase(); }
 
-/* ================= NAV ================= */
-let view='v-cards';
-function switchView(v){
-  view=v;
-  document.querySelectorAll('.view').forEach(e=>e.classList.remove('on'));
-  document.getElementById(v).classList.add('on');
-  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  document.getElementById('chips').style.display=(v==='v-cards'||v==='v-quiz'||v==='v-write')?'flex':'none';
-  if(v==='v-wrong')renderWrong();
-  if(v==='v-stats')renderStats();
-  if(v==='v-book')renderBook();
-  window.scrollTo(0,0);
+let toastTimer=null;
+function toast(msg){
+  const t=$('toast'); t.textContent=msg; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove('on'); },1800);
 }
 
-/* ================= FILTER CHIPS ================= */
-let filter='all';
-function buildChips(){
-  const box=document.getElementById('chips');
-  box.innerHTML='';
-  const mk=(id,name)=>{const b=document.createElement('button');b.className='chip'+(filter===id?' on':'');b.innerHTML=name;b.onclick=()=>{filter=id;buildChips();resetAll();};box.appendChild(b);};
-  mk('all','كل الكلمات ('+ITEMS.length+')');
-  ALLGROUPS.forEach(g=>mk(g.id,g.name));
+/* ================= speech ================= */
+let VOICE=null;
+function pickVoice(){
+  if(!('speechSynthesis' in window)) return;
+  try{
+    const vs = speechSynthesis.getVoices()||[];
+    VOICE = vs.filter(function(v){return /^en[-_]US/i.test(v.lang);}).filter(function(v){return /samantha|zira|aria|jenny|google us|female/i.test(v.name);})[0]
+         || vs.filter(function(v){return /^en/i.test(v.lang);})[0] || null;
+  }catch(e){}
 }
-function pool(){return filter==='all'?ITEMS.slice():ITEMS.filter(i=>i.g===filter);}
-
-/* ================= CARDS ================= */
-let dirEnAr=true, cQueue=[], cIdx=0, cFlipped=false;
-function resetAll(){cQueue=shuffle(pool());cIdx=0;cFlipped=false;drawCard();nextQuiz();nextWrite();}
-function drawCard(){
-  const it=cQueue[cIdx%cQueue.length];
-  if(!it)return;
-  const front=document.getElementById('cFront'),back=document.getElementById('cBack'),pos=document.getElementById('cPos'),hint=document.getElementById('cHint');
-  cFlipped=false;back.style.display='none';back.innerHTML='';
-  if(it.kind==='syn'){
-    pos.textContent='Synonyms & Antonyms';
-    front.innerHTML='<span class="en">'+it.en+'</span>';
-    back.innerHTML='<div class="back en">'+it.syn+'</div><div style="font-size:13px;color:#9fb0c9;margin-top:8px">المرادف: '+it.synAr+'</div><div style="font-size:13px;color:#ffb4bf;margin-top:4px">العكس: <span class="en">'+it.ant+'</span> — '+it.antAr+'</div>';
-    hint.textContent='دوس على الكارت تشوف المرادف والعكس';
-  }else if(dirEnAr){
-    pos.textContent=posLabel(it.pos)+' · '+GNAME[it.g].replace(/&amp;/g,'&');
-    front.innerHTML='<span class="en">'+it.en+'</span>';
-    back.innerHTML='<div class="back">'+it.ar+'</div>';
-    hint.textContent='دوس على الكارت تقلب على المعنى';
-  }else{
-    pos.textContent=GNAME[it.g].replace(/&amp;/g,'&');
-    front.innerHTML='<div class="front" style="font-size:26px">'+it.ar+'</div>';
-    back.innerHTML='<div class="back en">'+it.en+'</div>';
-    hint.textContent='دوس على الكارت تقلب على الكلمة';
-  }
-  document.getElementById('cardCount').textContent='كارت '+((cIdx%cQueue.length)+1)+' من '+cQueue.length;
-}
-function flipCard(){
-  const it=cQueue[cIdx%cQueue.length];if(!it)return;
-  cFlipped=!cFlipped;
-  document.getElementById('cBack').style.display=cFlipped?'block':'none';
-  document.getElementById('cFront').style.opacity=cFlipped?'.35':'1';
-  document.getElementById('card').classList.toggle('flip',cFlipped);
-}
-function gradeCard(ok){
-  const it=cQueue[cIdx%cQueue.length];if(!it)return;
-  record(it.id,ok);cIdx++;document.getElementById('cFront').style.opacity='1';drawCard();
-}
-function toggleDir(){
-  dirEnAr=!dirEnAr;
-  document.getElementById('dirBtn').textContent='الاتجاه: '+(dirEnAr?'إنجليزي ← عربي':'عربي ← إنجليزي');
-  document.getElementById('cFront').style.opacity='1';drawCard();
+const SPEECH = ('speechSynthesis' in window) && ('SpeechSynthesisUtterance' in window);
+if(SPEECH){ pickVoice(); try{ speechSynthesis.onvoiceschanged = pickVoice; }catch(e){} }
+function speak(text){
+  if(!SPEECH){ toast('النطق مش مدعوم على الجهاز ده'); return; }
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(String(text));
+    u.lang='en-US'; u.rate=0.92; u.pitch=1;
+    if(VOICE) u.voice=VOICE;
+    speechSynthesis.speak(u);
+  }catch(e){ toast('مش قادر يشغل الصوت'); }
 }
 
-/* ================= QUIZ ================= */
-let qCur=null;
-function toks(s){const t={};alts(s).forEach(a=>normAr(a).split(' ').forEach(w=>{if(w)t[w]=1;}));return t;}
-function arabicPool(exclude){
-  const seen={},out=[],bad=toks(exclude);
-  pool().forEach(i=>{
-    if(i.kind!=='w'||i.ar===exclude)return;
-    const t=toks(i.ar);
-    for(const w in t){if(bad[w])return;}
-    if(!seen[i.ar]){seen[i.ar]=1;out.push(i);}
-  });
-  return out;
-}
-function nextQuiz(){
-  const p=pool();if(!p.length)return;
-  const it=p[Math.floor(Math.random()*p.length)];
-  qCur=it;
-  const qt=document.getElementById('qText'),opts=document.getElementById('qOpts'),ex=document.getElementById('qExp');
-  ex.style.display='none';opts.innerHTML='';
-  let correct,others;
-  if(it.kind==='syn'){
-    qt.innerHTML='إيه المرادف (synonym) الصح لـ <span class="en" style="color:#38bdf8">'+it.en+'</span>؟';
-    correct=it.syn;
-    others=shuffle(SYN.filter(r=>r[0]!==it.en)).slice(0,3).map(r=>r[2]);
-  }else{
-    qt.innerHTML='إيه معنى <span class="en" style="color:#38bdf8">'+it.en+'</span> <span class="badge">'+posLabel(it.pos)+'</span>؟';
-    correct=it.ar;
-    others=shuffle(arabicPool(it.ar)).slice(0,3).map(i=>i.ar);
-  }
-  const options=shuffle([correct].concat(others));
-  options.forEach(o=>{
-    const b=document.createElement('button');b.className='opt';b.innerHTML='<span class="'+(it.kind==='syn'?'en':'')+'">'+o+'</span>';
-    b.onclick=()=>answerQuiz(b,o===correct,correct);
-    opts.appendChild(b);
-  });
-  document.getElementById('quizCount').textContent='المجموعة: '+GNAME[it.g].replace(/&amp;/g,'&')+' · '+pool().length+' كلمة';
-}
-function answerQuiz(btn,ok,correct){
-  if(document.getElementById('qExp').style.display==='block')return;
-  document.querySelectorAll('#qOpts .opt').forEach(b=>{b.disabled=true;});
-  btn.classList.add(ok?'right':'wrong');
-  const it=qCur;
-  record(it.id,ok);
-  const ex=document.getElementById('qExp');
-  ex.style.display='block';
-  if(!ok){
-    document.querySelectorAll('#qOpts .opt').forEach(b=>{if(b.textContent===correct)b.classList.add('right');});
-  }
-  if(it.kind==='syn'){
-    ex.innerHTML='<b>الصح: '+correct+'</b> — '+it.synAr+'<br>العكس: <span class="en">'+it.ant+'</span> = '+it.antAr+' · الكلمة نفسها: '+it.ar;
-  }else{
-    ex.innerHTML='<b>الصح: '+it.ar+'</b> = <span class="en">'+it.en+'</span> '+(it.pos||'')+'<br>'+GNAME[it.g].replace(/&amp;/g,'&');
-  }
-}
-
-/* ================= WRITE ================= */
-let wCur=null,wDirEnAr=true;
-function nextWrite(){
-  const p=pool();if(!p.length)return;
-  const it=p[Math.floor(Math.random()*p.length)];wCur=it;
-  const t=document.getElementById('wText'),inp=document.getElementById('wIn'),ex=document.getElementById('wExp');
-  ex.style.display='none';inp.value='';inp.style.borderColor='';inp.disabled=false;
-  if(it.kind==='syn'){
-    t.innerHTML='اكتب مرادف <span class="en" style="color:#38bdf8">'+it.en+'</span> (كلمة إنجليزي واحدة) — معناه: '+it.ar;
-  }else if(wDirEnAr){
-    t.innerHTML='اكتب معنى <span class="en" style="color:#38bdf8">'+it.en+'</span> بالعربي';
-  }else{
-    t.innerHTML='اكتب الكلمة الإنجليزي لـ «<b>'+it.ar+'</b>»';
-  }
-  document.getElementById('writeCount').textContent='المجموعة: '+GNAME[it.g].replace(/&amp;/g,'&');
-}
-function checkWrite(){
-  const it=wCur;if(!it)return;
-  const v=document.getElementById('wIn').value;
-  if(!v.trim())return;
-  let ok;
-  if(it.kind==='syn')ok=matchEn(v,it.syn);
-  else if(wDirEnAr)ok=matchAr(v,it.ar);
-  else ok=matchEn(v,it.en);
-  record(it.id,ok);
-  const ex=document.getElementById('wExp');ex.style.display='block';
-  document.getElementById('wIn').style.borderColor=ok?'#22c55e':'#ef4444';
-  if(it.kind==='syn')ex.innerHTML=(ok?'<b>صح ✓</b> ':'<b>الإجابة: '+it.syn+'</b> ')+'— المرادف العربي: '+it.synAr+' · العكس: '+it.ant+' ('+it.antAr+')';
-  else ex.innerHTML=(ok?'<b>صح ✓</b> ':'<b>الإجابة: '+(wDirEnAr?it.ar:it.en)+'</b> ')+'= '+(wDirEnAr?'<span class="en">'+it.en+'</span> '+it.pos:it.ar);
-}
-function showWrite(){
-  const it=wCur;if(!it)return;
-  const ex=document.getElementById('wExp');ex.style.display='block';
-  if(it.kind==='syn')ex.innerHTML='<b>'+it.syn+'</b> — '+it.synAr+' · العكس: '+it.ant+' ('+it.antAr+')';
-  else ex.innerHTML='<b>'+(wDirEnAr?it.ar:it.en)+'</b> = '+(wDirEnAr?'<span class="en">'+it.en+'</span>':it.ar);
-  record(it.id,false);
-}
-
-/* ================= WRONG LIST ================= */
-function renderWrong(){
-  const box=document.getElementById('wrongList');
-  if(!S.wrong.length){box.innerHTML='<div class="empty">مفيش كلمات غلط لحد دلوقتي 👌<br>ابدأ من تاب «تست» أو «كتابة».</div>';return;}
-  box.innerHTML='';
-  S.wrong.forEach(id=>{
-    const it=ITEMS.find(i=>i.id===id);if(!it)return;
-    const d=document.createElement('div');d.className='wrongitem';
-    d.innerHTML='<div><div class="w en">'+it.en+'</div><div class="a">'+(it.kind==='syn'?it.synAr:it.ar)+'</div></div><div class="a">'+st(id).w+' غلط</div>';
-    box.appendChild(d);
-  });
-}
-function reviewWrong(){
-  if(!S.wrong.length)return;
-  cQueue=shuffle(ITEMS.filter(i=>S.wrong.indexOf(i.id)>-1));cIdx=0;dirEnAr=true;
-  document.getElementById('dirBtn').textContent='الاتجاه: إنجليزي ← عربي';
-  switchView('v-cards');drawCard();
-}
-function clearWrong(){S.wrong=[];save();renderWrong();refreshTop();}
-
-/* ================= STATS ================= */
-function refreshTop(){
-  const seen=ITEMS.filter(i=>st(i.id).s>0).length;
-  document.getElementById('pbar').style.width=(seen/ITEMS.length*100).toFixed(1)+'%';
-  document.getElementById('streak').textContent='★ '+S.streak+' يوم';
-  if(view==='v-stats')renderStats();
-}
-function renderStats(){
-  const seen=ITEMS.filter(i=>st(i.id).s>0).length;
-  document.getElementById('sTotal').textContent=ITEMS.length;
-  document.getElementById('sSeen').textContent=seen;
-  const tot=S.R+S.W;
-  document.getElementById('sAcc').textContent=tot?Math.round(S.R/tot*100)+'%':'0%';
-  document.getElementById('sWrong').textContent=S.wrong.length;
-  const box=document.getElementById('sGroups');box.innerHTML='';
-  ALLGROUPS.forEach(g=>{
-    const items=ITEMS.filter(i=>i.g===g.id);
-    const s=items.filter(i=>st(i.id).s>0).length;
-    const pct=items.length?Math.round(s/items.length*100):0;
-    const d=document.createElement('div');d.className='gwrap';
-    d.innerHTML='<div class="lbl"><span>'+g.name+'</span><span>'+s+'/'+items.length+'</span></div><div class="bar"><i style="width:'+pct+'%"></i></div>';
-    box.appendChild(d);
-  });
-}
-
-/* ================= BOOK ================= */
-function tbl(id,head,rows){
-  const t=document.getElementById(id);
-  let h='<tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr>';
-  rows.forEach(r=>{h+='<tr>'+r.map((c,i)=>'<td'+(i===0?' class="e"':'')+'>'+c+'</td>').join('')+'</tr>';});
-  t.innerHTML=h;
-}
-function fam(title,rows){
-  return '<div class="fam"><div class="famT en">'+title+'</div>'+rows.map(r=>'<div class="famR"><span class="famL">'+r[0]+'</span><span class="en">'+r[1]+'</span><span class="famA">'+r[2]+'</span></div>').join('')+'</div>';
-}
-function renderBook(){
-  if(document.getElementById('tKey').innerHTML)return;
-  tbl('tKey',['Word','المعنى'],[['<span class="en">board (v) (ed)</span>','يركب طائرة'],['<span class="en">navigate (v) (d)</span>','يتنقل/يبحر'],['<span class="en">phrase (n)</span>','عبارة'],['<span class="en">ramen (n)</span>','رامين (أكلة يابانية)']]);
-  tbl('tRead',['Word','المعنى'],READ.map(r=>['<span class="en">'+r[0]+' '+r[2]+'</span>',r[1]]));
-  tbl('tPhr',['التعبير','المعنى'],PHR.map(r=>['<span class="en">'+r[0]+'</span>',r[1]]));
-  tbl('tPrep',['Phrasal verb','المعنى'],PREP.map(r=>['<span class="en">'+r[0]+'</span>',r[1]]));
-  document.getElementById('tPrep').insertAdjacentHTML('afterend','<div class="note" style="margin-top:8px">ملاحظة: معنى <span class="en">come over</span> في الصورة غير واضح (الأقرب: يمر).</div>');
-  document.getElementById('tDer').innerHTML=
-    fam('attend',[['Verb','attend','يحضر/يهتم بـ'],['Noun','attendant','مرافق/عامل'],['Noun','attendance','حضور'],['Adj','attentive','منتبه/متيقظ']])+
-    fam('emphasize',[['Verb','emphasize','يؤكد'],['Noun','emphasis','تأكيد'],['Adj','emphatic','مؤكد/حاسم']])+
-    fam('facilitate',[['Verb','facilitate','يسهل/ييسر'],['Noun','facilitation','تيسير'],['Noun','facilitator','ميسر'],['Adj','facilitative','ميسر']])+
-    fam('navigate',[['Verb','navigate','يبحر/يتجول'],['Noun','navigation','ملاحة'],['Noun','navigator','ملاح'],['Adj','navigable','ملاحي/صالح للملاحة']])+
-    fam('observe',[['Verb','observe','يلاحظ/يراقب'],['Noun','observation','ملاحظة'],['Noun','observer','مراقب'],['Adj','observant','مراقب/دقيق الملاحظة']])+
-    fam('promote',[['Verb','promote','يرقى/يعزز'],['Noun','promotion','ترقية'],['Noun','promoter','مروّج'],['Adj','promotional','ترويجي']])+
-    fam('reduce',[['Verb','reduce','يقلل'],['Noun','reduction','تخفيض'],['Adj','reductive','اختزالي'],['Adj','reducible','قابل للاختزال/التبسيط']]);
-  document.getElementById('tSyn').innerHTML=SYN.map(r=>'<div class="syn"><div class="w en">'+r[0]+'<span>'+r[1]+'</span></div><div class="l">المرادف: <b class="en">'+r[2]+'</b> — '+r[4]+'</div><div class="l">المضاد: <b class="en">'+r[3]+'</b> — '+r[5]+'</div></div>').join('');
-  document.getElementById('exBox').innerHTML='<div class="note">تعلّم أن تستخدم ما تحفظ. لاحظ الأمثلة التالية:</div>'+EXAMPLES.map(e=>'<div style="margin-bottom:10px"><span class="en">'+e[0]+'</span> <span class="badge">'+e[1]+'</span></div>').join('');
-  document.getElementById('cpBox').innerHTML='<div class="note">Choose the correct answer from a, b, c, or d:</div>'+CHECKPOINT.map((c,i)=>'<div style="margin-bottom:14px"><div><b>'+(i+1)+'.</b> <span class="en">'+c.q+'</span></div><div style="font-size:13px;color:#9fb0c9;margin:4px 0">'+c.o.map((o,j)=>'<span class="en">'+String.fromCharCode(97+j)+') '+o+'</span>').join(' &nbsp; ')+'</div><div style="font-size:13px;color:#22c55e">الإجابة: '+String.fromCharCode(97+c.a)+') <span class="en">'+c.o[c.a]+'</span></div><div style="font-size:12px;color:#9fb0c9">'+c.w+'</div>'+(c.n?'<div style="font-size:12px;color:#f59e0b">'+c.n+'</div>':'')+'</div>').join('');
-}
-
-/* ================= INIT ================= */
-buildChips();resetAll();refreshTop();
-
-/* deep link: #v-quiz / #v-book ... */
-(function(){var h=(location.hash||'').replace('#','');if(h&&document.getElementById(h)){switchView(h);}})();
-document.getElementById('wIn').addEventListener('keydown',e=>{if(e.key==='Enter')checkWrite();});
-</script>
-<script>
-/* ============ PWA: service worker registration (offline support) ============ */
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js', {scope: './'}).catch(function (err) {
-      console.warn('service worker registration failed:', err);
+/* ================= unit model ================= */
+const LS_UNIT='mh_vocab_v3_unit', LS_PREFIX='mh_vocab_v3_';
+function buildUnit(u){
+  const items=[];
+  u.groups.forEach(function(g){
+    g.items.forEach(function(r,i){
+      items.push({ id:g.id+':'+i, en:r[0], ar:r[1], pos:r[2]||'', flag:(r[3]==='!'), g:g.id, gname:g.name, kind:'w' });
     });
   });
+  u.syn.forEach(function(r,i){
+    items.push({ id:'syn:'+i, en:r[0], ar:r[1], pos:'', g:'syn', gname:'Synonyms & Antonyms', kind:'syn', syn:r[2], ant:r[3], synAr:r[4], antAr:r[5] });
+  });
+  u.items=items;
+  u.gmap={}; u.groups.concat([{id:'syn',name:'Synonyms & Antonyms'}]).forEach(function(g){ u.gmap[g.id]=g.name; });
+  u.byId={}; items.forEach(function(it){ u.byId[it.id]=it; });
+  return u;
 }
+UNITS.forEach(buildUnit);
+const CUR = function(id){ for(let i=0;i<UNITS.length;i++) if(UNITS[i].id===id) return UNITS[i]; return UNITS[0]; };
+
+/* ================= per-unit state ================= */
+let U = null, S = null;
+function freshState(){ return {stats:{}, wrong:[], R:0, W:0, streak:0, last:'', best:0, exams:0}; }
+function loadState(u){
+  let s = freshState();
+  try{ const raw = localStorage.getItem(LS_PREFIX+u.id); if(raw){ const p=JSON.parse(raw); Object.keys(p).forEach(function(k){ s[k]=p[k]; }); } }catch(e){}
+  if(!s.stats) s.stats={}; if(!s.wrong) s.wrong=[];
+  return s;
+}
+function saveState(){ try{ localStorage.setItem(LS_PREFIX+U.id, JSON.stringify(S)); }catch(e){} }
+function st(id){ if(!S.stats[id]) S.stats[id]={s:0,r:0,w:0,m:0}; return S.stats[id]; }
+function mastery(id){ return (S.stats[id]&&S.stats[id].m)||0; }
+function today(){ const d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function touchDay(){
+  const t=today(); if(S.last===t) return;
+  const y=new Date(); y.setDate(y.getDate()-1);
+  const yd=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();
+  S.streak = (S.last===yd) ? (S.streak+1) : 1;
+  S.last=t; saveState();
+}
+function record(id, ok){
+  touchDay();
+  const x=st(id); x.s++;
+  if(ok){
+    x.r++; S.R++; x.m=Math.min(3,(x.m||0)+1);
+    if(x.m>=2){ const i=S.wrong.indexOf(id); if(i>-1) S.wrong.splice(i,1); }
+  }else{
+    x.w++; S.W++; x.m=0;
+    if(S.wrong.indexOf(id)<0) S.wrong.push(id);
+  }
+  saveState(); paintHeader();
+}
+
+/* ================= view state ================= */
+const MODES=[
+  {id:'cards',   label:'حفظ',      ic:'▤'},
+  {id:'review',  label:'مراجعة',   ic:'↻'},
+  {id:'recall',  label:'تسميع',    ic:'✎'},
+  {id:'mcq',     label:'اختيارات', ic:'✓'},
+  {id:'sentence',label:'جمل',      ic:'❝'},
+  {id:'exam',    label:'امتحان',   ic:'⏱'},
+  {id:'drill',   label:'تثبيت',    ic:'◎'},
+  {id:'book',    label:'الكتاب',   ic:'▣'},
+  {id:'stats',   label:'إحصائيات', ic:'▦'}
+];
+const V={ mode:'cards', filter:'all', dir:'en2ar', card:{q:[],i:0,flip:false}, quiz:null, exam:null, drill:null };
+
+/* ================= header / chrome ================= */
+function paintHeader(){
+  const mastered = U.items.filter(function(it){ return mastery(it.id)>=3; }).length;
+  const pct = U.items.length ? Math.round(mastered*100/U.items.length) : 0;
+  $('pbar').style.width = pct+'%';
+  $('unitSub').textContent = U.title + ' — ' + U.items.length + ' كارت · اتقنت ' + mastered;
+  $('streak').textContent = '★ ' + (S.streak||0) + ' يوم · ' + pct + '%';
+  const tabs=$('unitTabs'); tabs.innerHTML='';
+  UNITS.forEach(function(u){
+    const b=document.createElement('button');
+    b.className='unit'+(u.id===U.id?' on':'');
+    b.innerHTML='<b>'+esc(u.tab)+'</b><span>'+esc(u.tab2)+'</span>';
+    b.onclick=function(){ if(u.id!==U.id) switchUnit(u.id); };
+    tabs.appendChild(b);
+  });
+  const bar=$('modeBar'); bar.innerHTML='';
+  MODES.forEach(function(m){
+    const b=document.createElement('button');
+    b.className='mode'+(V.mode===m.id?' on':'');
+    b.innerHTML='<span class="ic">'+m.ic+'</span>'+m.label;
+    b.onclick=function(){ setMode(m.id); };
+    bar.appendChild(b);
+  });
+}
+function switchUnit(id){
+  U=CUR(id); S=loadState(U); V.filter='all'; V.card={q:[],i:0,flip:false}; V.quiz=null; V.drill=null;
+  if(V.exam && V.exam.timer) clearInterval(V.exam.timer);
+  V.exam=null;
+  try{ localStorage.setItem(LS_UNIT,id); }catch(e){}
+  paintHeader(); render();
+}
+function setMode(m){
+  if(V.exam && V.exam.timer){ clearInterval(V.exam.timer); }
+  V.mode=m; V.quiz=null; V.drill=null;
+  if(m!=='exam') V.exam=null;
+  paintHeader(); render(); window.scrollTo(0,0);
+}
+
+/* ================= pools ================= */
+function pool(){
+  let p = U.items;
+  if(V.filter!=='all') p = p.filter(function(it){ return it.g===V.filter; });
+  return p;
+}
+function groupChips(){
+  const gs=[{id:'all',name:'الكل'}].concat(U.groups.map(function(g){return {id:g.id,name:g.name};})).concat([{id:'syn',name:'Synonyms'}]);
+  let h='<div class="chips">';
+  gs.forEach(function(g){
+    h+='<button class="chip'+(V.filter===g.id?' on':'')+'" data-act="filter" data-v="'+g.id+'">'+esc(g.name)+'</button>';
+  });
+  return h+'</div>';
+}
+function speaker(en){
+  return SPEECH ? '<button class="speak" data-act="say" data-v="'+esc(en)+'" title="اسمع النطق">🔊</button>' : '';
+}
+function meaningOf(it){ return it.flag ? '<span class="flag">⚠</span> ' + esc(it.ar) : esc(it.ar); }
+function itemByWord(w){
+  const k=String(w||'').toLowerCase();
+  for(let i=0;i<U.items.length;i++){ if(U.items[i].en.toLowerCase()===k) return U.items[i]; }
+  return null;
+}
+
+/* ================= render ================= */
+function render(){
+  const box=$('main');
+  const R = { cards:vCards, review:vReview, recall:vRecall, mcq:vMcq, sentence:vSentence, exam:vExam, drill:vDrill, book:vBook, stats:vStats };
+  box.innerHTML = (R[V.mode]||vCards)();
+  afterRender();
+}
+function afterRender(){
+  const inp=$('wIn');
+  if(inp){ inp.focus(); }
+}
+
+/* ---------- cards ---------- */
+function cardHTML(it, dir, flipped){
+  const front = dir==='en2ar' ? '<div class="front en">'+esc(it.en)+'</div>' : '<div class="front">'+meaningOf(it)+'</div>';
+  const back  = dir==='en2ar' ? '<div class="back">'+meaningOf(it)+'</div>' : '<div class="back en">'+esc(it.en)+'</div>';
+  const m = mastery(it.id);
+  let dots='<div class="dots">'; for(let i=0;i<3;i++) dots+='<i class="'+(i<m?'on':'')+'"></i>'; dots+='</div>';
+  return '<div class="fcard'+(flipped?' flipped':'')+'" data-act="flip">'
+    + '<div class="pos">'+esc(posLabel(it.pos))+'</div>'
+    + '<div class="gname">'+esc(it.gname)+'</div>'
+    + (flipped ? back : front)
+    + '<div class="row" style="justify-content:center;gap:10px;margin-top:6px">'
+      + speaker(it.en)
+      + '<span class="sub">'+(flipped ? 'المعنى ↑' : 'اضغط على الكارت')+'</span>'
+    + '</div>'
+    + dots
+    + (it.kind==='syn' ? '<div class="sub" style="font-size:12px;margin-top:8px">المرادف: <span class="en">'+esc(it.syn)+'</span> — المضاد: <span class="en">'+esc(it.ant)+'</span></div>' : '')
+    + '</div>';
+}
+function vCards(){
+  if(!V.card.q.length){ V.card.q = shuffle(pool().map(function(i){return i.id;})); V.card.i=0; V.card.flip=false; }
+  if(V.card.i>=V.card.q.length){ V.card.q = shuffle(V.card.q); V.card.i=0; }
+  const it = U.byId[V.card.q[V.card.i]];
+  const dir = V.dir==='mix' ? (Math.random()<0.5?'en2ar':'ar2en') : V.dir;
+  V.card.dir=dir;
+  let h = groupChips();
+  h += '<div class="panel">';
+  h += '<div class="row spread" style="margin-bottom:10px">'
+     + '<div class="row" style="gap:6px">'
+     + ['en2ar','ar2en','mix'].map(function(d){
+         const t = d==='en2ar'?'إنجليزي ← عربي': d==='ar2en'?'عربي ← إنجليزي':'عشوائي';
+         return '<button class="chip'+(V.dir===d?' on':'')+'" data-act="dir" data-v="'+d+'">'+t+'</button>';
+       }).join('')
+     + '</div></div>';
+  h += cardHTML(it, dir, V.card.flip);
+  h += '<div class="row" style="margin-top:12px;gap:8px">'
+     + '<button class="btn primary wide" data-act="know">أعرفها ✓</button>'
+     + '<button class="btn wide" data-act="dunno">محتاجة مراجعة ↻</button>'
+     + '</div>';
+  h += '<div class="count">كارت '+ (V.card.i+1) +' من '+ V.card.q.length +' · '+ esc(it.gname) +'</div>';
+  h += '</div>';
+  return h;
+}
+
+/* ---------- review ---------- */
+function vReview(){
+  const ids = U.items.filter(function(it){ return (S.stats[it.id]&&S.stats[it.id].s>0) && mastery(it.id)<3; })
+    .sort(function(a,b){ return mastery(a.id)-mastery(b.id); }).map(function(i){return i.id;});
+  if(!V.card.q.length || V.card.mode!=='review'){
+    V.card={ q:ids, i:0, flip:false, mode:'review' };
+  }
+  if(!ids.length){
+    return '<div class="panel"><div class="empty"><span class="big">✓</span>مفيش كلمات محتاجة مراجعة في '+esc(U.title)+'<br><span class="muted">جرّب وضع «حفظ» أو «امتحان» الأول.</span></div>'
+      + '<button class="btn primary wide" data-act="goto" data-v="cards">روح للحفظ</button></div>';
+  }
+  if(V.card.i>=V.card.q.length){ V.card.q=shuffle(ids); V.card.i=0; }
+  const it = U.byId[V.card.q[V.card.i]];
+  let h='<div class="panel">';
+  h+='<div class="row spread" style="margin-bottom:10px"><b style="font-size:13px">مراجعة سريعة</b><span class="muted">'+ids.length+' كلمة محتاجة تثبيت</span></div>';
+  h+=cardHTML(it, V.dir==='ar2en'?'ar2en':'en2ar', V.card.flip);
+  h+='<div class="row" style="margin-top:12px;gap:8px">'
+    +'<button class="btn primary wide" data-act="know">أعرفها ✓</button>'
+    +'<button class="btn wide" data-act="dunno">لسه مش ثابتة ↻</button></div>';
+  h+='<div class="count">'+ (V.card.i+1) +' من '+ V.card.q.length +'</div>';
+  h+='</div>';
+  return h;
+}
+
+/* ---------- recall (تسميع) ---------- */
+function vRecall(){
+  if(!V.quiz || V.quiz.kind!=='recall'){
+    const p = shuffle(pool());
+    V.quiz={ kind:'recall', pool:p, i:0, item:p[0], done:false, ok:false, right:0, asked:0 };
+  }
+  const q=V.quiz, it=q.item;
+  let h = groupChips();
+  h += '<div class="panel">';
+  h += '<div class="row spread"><b style="font-size:13px">تسميع — اكتب الكلمة الإنجليزية</b><span class="muted">'+q.right+' / '+q.asked+'</span></div>';
+  h += '<div class="qtext" style="margin-top:12px">'+ meaningOf(it) +' <span class="muted" style="font-size:12px">'+esc(posLabel(it.pos))+'</span></div>';
+  h += '<input type="text" id="wIn" placeholder="English word…" autocomplete="off" autocapitalize="off" spellcheck="false" value="">';
+  if(q.done){
+    h += '<div class="explain" style="margin-top:10px">'
+      + (q.ok ? '<b>صح ✓</b> ' : '<b style="color:#ffb4b4">غلط ✗</b> ')
+      + 'الإجابة: <span class="en" style="font-weight:700">'+esc(it.en)+'</span>'
+      + (it.flag ? ' <span class="flag">⚠ المعنى مقطوع في الصورة</span>' : '')
+      + '</div>';
+    h += '<div class="row" style="margin-top:10px;gap:8px">'+speaker(it.en)+'<button class="btn primary wide" data-act="nextRecall">التالي ←</button></div>';
+  }else{
+    h += '<div class="row" style="margin-top:10px;gap:8px">'
+      + '<button class="btn primary wide" data-act="checkRecall">تحقق</button>'
+      + '<button class="btn ghost" data-act="showRecall">اعرض الإجابة</button></div>';
+    h += '<div class="hintline">اكتب الكلمة بالإنجليزي واضغط Enter.</div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+/* ---------- mcq ---------- */
+function pickDistractors(correct, src, n, key){
+  const seen={}; seen[String(correct).toLowerCase()]=1;
+  const out=[];
+  const cand=shuffle(src);
+  for(let i=0;i<cand.length && out.length<n;i++){
+    const v = cand[i][key];
+    if(!v) continue;
+    if(/^؟/.test(v)) continue;
+    const k=String(v).toLowerCase();
+    if(seen[k]) continue;
+    seen[k]=1; out.push(v);
+  }
+  return out;
+}
+function makeMcq(it){
+  const dir = Math.random()<0.5 ? 'en2ar' : 'ar2en';
+  let prompt, correct, opts;
+  if(dir==='en2ar'){
+    prompt = '<span class="en" style="font-size:22px;font-weight:700">'+esc(it.en)+'</span><div class="muted" style="font-size:12px;margin-top:4px">اختر المعنى الصحيح</div>';
+    correct = it.ar;
+    opts = pickDistractors(it.ar, U.items, 3, 'ar');
+  }else{
+    prompt = '<span style="font-size:20px;font-weight:700">'+esc(it.ar)+'</span><div class="muted" style="font-size:12px;margin-top:4px">اختر الكلمة الإنجليزية</div>';
+    correct = it.en;
+    opts = pickDistractors(it.en, U.items, 3, 'en');
+  }
+  const all = shuffle([correct].concat(opts));
+  return { kind:'mcq', item:it, dir:dir, prompt:prompt, options:all, answer:all.indexOf(correct), chosen:-1 };
+}
+function vMcq(){
+  if(!V.quiz || V.quiz.kind!=='mcq'){
+    const p=shuffle(pool());
+    V.quiz={ kind:'mcq', q:makeMcq(p[0]), pool:p, i:0, right:0, asked:0, shown:false };
+  }
+  const q=V.quiz, cur=q.q;
+  let h=groupChips();
+  h+='<div class="panel">';
+  h+='<div class="row spread"><b style="font-size:13px">اختيارات من متعدد</b><span class="muted">'+q.right+' / '+q.asked+'</span></div>';
+  h+='<div class="qtext" style="margin-top:12px">'+cur.prompt+'</div>';
+  cur.options.forEach(function(o,i){
+    let cls='opt';
+    if(q.shown){
+      if(i===cur.answer) cls+=' ok';
+      else if(i===cur.chosen) cls+=' no';
+    }
+    const isEn = cur.dir==='ar2en';
+    h+='<button class="'+cls+'" data-act="answer" data-v="'+i+'"><span class="k">'+String.fromCharCode(97+i)+')</span>'+(isEn?'<span class="en">'+esc(o)+'</span>':esc(o))+'</button>';
+  });
+  if(q.shown){
+    const it=cur.item;
+    h+='<div class="explain"><b>'+esc(it.en)+'</b> = '+meaningOf(it)+(it.pos?' <span class="muted">'+esc(it.pos)+'</span>':'')
+      +(it.kind==='syn'?'<br><span class="muted">المرادف: <span class="en">'+esc(it.syn)+'</span> — المضاد: <span class="en">'+esc(it.ant)+'</span></span>':'')
+      +'</div>';
+    h+='<div class="row" style="margin-top:10px;gap:8px">'+speaker(it.en)+'<button class="btn primary wide" data-act="nextMcq">التالي ←</button></div>';
+  }
+  h+='</div>';
+  return h;
+}
+
+/* ---------- sentence (جمل) ---------- */
+const PREPS=['to','on','for','of','at','with','in','by'];
+function makeSentence(si){
+  const ans = si.a;
+  let distr;
+  if(PREPS.indexOf(String(ans).toLowerCase())>-1){
+    distr = shuffle(PREPS.filter(function(p){ return p.toLowerCase()!==String(ans).toLowerCase(); })).slice(0,3);
+  }else{
+    distr = pickDistractors(ans, U.items, 3, 'en');
+  }
+  const all = shuffle([ans].concat(distr));
+  return { kind:'sentence', s:si.s, answer:all.indexOf(ans), options:all, chosen:-1, word:ans };
+}
+function sentenceHTML(s, i){
+  return s.replace(/_{3,}/, '<span class="blank">_____</span>');
+}
+function vSentence(){
+  if(!V.quiz || V.quiz.kind!=='sentence'){
+    const p=shuffle(U.sentences);
+    V.quiz={ kind:'sentence', q:makeSentence(p[0]), pool:p, i:0, right:0, asked:0, shown:false };
+  }
+  const q=V.quiz, cur=q.q;
+  let h='<div class="panel">';
+  h+='<div class="row spread"><b style="font-size:13px">جمل — اختار الكلمة الناقصة</b><span class="muted">'+q.right+' / '+q.asked+'</span></div>';
+  h+='<div class="qtext en" style="margin-top:12px;direction:ltr;text-align:left">'+esc(cur.s).replace(/_{3,}/g,'<span class="blank">_____</span>')+'</div>';
+  cur.options.forEach(function(o,i){
+    let cls='opt';
+    if(q.shown){ if(i===cur.answer) cls+=' ok'; else if(i===cur.chosen) cls+=' no'; }
+    h+='<button class="'+cls+'" data-act="answer" data-v="'+i+'"><span class="k">'+String.fromCharCode(97+i)+')</span><span class="en">'+esc(o)+'</span></button>';
+  });
+  if(q.shown){
+    const w = cur.word;
+    const it = U.items.filter(function(x){ return x.en.toLowerCase()===String(w).toLowerCase(); })[0];
+    h+='<div class="explain">الإجابة: <b class="en">'+esc(w)+'</b>'+(it?' — '+meaningOf(it):'')+'</div>';
+    h+='<div class="row" style="margin-top:10px;gap:8px">'+speaker(w)+'<button class="btn primary wide" data-act="nextSentence">التالي ←</button></div>';
+  }
+  h+='</div>';
+  return h;
+}
+
+/* ---------- exam ---------- */
+function vExam(){
+  if(!V.exam){
+    return '<div class="panel">'
+      + '<h2><span class="t">⏱ امتحان — '+esc(U.title)+'</span></h2>'
+      + '<p class="muted" style="margin:0 0 12px">امتحان مختلط على وحدة واحدة بس (مفيش خلط بين الوحدات): اختيارات + جمل + تسميع كتابة.</p>'
+      + '<div style="margin-bottom:10px"><b style="font-size:13px">عدد الأسئلة</b><div class="row" style="margin-top:6px">'
+      + [10,20,30].map(function(n){ return '<button class="chip'+(n===(V.exCount||20)?' on':'')+'" data-act="exCount" data-v="'+n+'">'+n+' سؤال</button>'; }).join('')
+      + '</div></div>'
+      + '<div style="margin-bottom:10px"><b style="font-size:13px">الوقت</b><div class="row" style="margin-top:6px">'
+      + [0,5,10,15].map(function(n){ return '<button class="chip'+(n===(V.exTime===undefined?10:V.exTime)?' on':'')+'" data-act="exTime" data-v="'+n+'">'+(n?n+' دقيقة':'بدون وقت')+'</button>'; }).join('')
+      + '</div></div>'
+      + '<button class="btn primary wide" style="margin-top:6px" data-act="exStart">ابدأ الامتحان</button>'
+      + (S.best?'<div class="hintline">أحسن نتيجة عندك: '+S.best+'% · عدد الامتحانات: '+(S.exams||0)+'</div>':'')
+      + '</div>';
+  }
+  const E=V.exam;
+  if(E.done) return examResult();
+  const cur=E.items[E.i];
+  let h='<div class="panel">';
+  h+='<div class="row spread" style="margin-bottom:8px"><b style="font-size:13px">سؤال '+ (E.i+1) +' من '+ E.items.length +'</b>'
+    +(E.limit? '<span class="timer'+(E.left<=30?' low':'')+'" id="tmr">'+fmtTime(E.left)+'</span>' : '<span class="muted">بدون وقت</span>')+'</div>';
+  h+='<div class="pbar" style="border-radius:99px;margin-bottom:12px"><i style="width:'+Math.round(E.i*100/E.items.length)+'%"></i></div>';
+  if(cur.kind==='mcq'){
+    h+='<div class="qtext">'+cur.prompt+'</div>';
+    cur.options.forEach(function(o,i){
+      let cls='opt';
+      if(cur.chosen>-1){ if(i===cur.answer) cls+=' ok'; else if(i===cur.chosen) cls+=' no'; }
+      const isEn = cur.dir==='ar2en';
+      h+='<button class="'+cls+'" data-act="exAnswer" data-v="'+i+'"><span class="k">'+String.fromCharCode(97+i)+')</span>'+(isEn?'<span class="en">'+esc(o)+'</span>':esc(o))+'</button>';
+    });
+  }else if(cur.kind==='sentence'){
+    h+='<div class="qtext en" style="direction:ltr;text-align:left">'+esc(cur.s).replace(/_{3,}/g,'<span class="blank">_____</span>')+'</div>';
+    cur.options.forEach(function(o,i){
+      let cls='opt';
+      if(cur.chosen>-1){ if(i===cur.answer) cls+=' ok'; else if(i===cur.chosen) cls+=' no'; }
+      h+='<button class="'+cls+'" data-act="exAnswer" data-v="'+i+'"><span class="k">'+String.fromCharCode(97+i)+')</span><span class="en">'+esc(o)+'</span></button>';
+    });
+  }else{
+    h+='<div class="qtext">'+ esc(cur.item.ar) +' <span class="muted" style="font-size:12px">'+esc(posLabel(cur.item.pos))+'</span></div>'
+      +'<input type="text" id="wIn" placeholder="English word…" autocomplete="off" autocapitalize="off" spellcheck="false">'
+      +(cur.chosen>-1 ? '<div class="explain" style="margin-top:10px">'+(cur.ok?'<b>صح ✓</b>':'<b style="color:#ffb4b4">غلط ✗</b>')+' الإجابة: <span class="en" style="font-weight:700">'+esc(cur.item.en)+'</span></div>' : '');
+  }
+  if(cur.chosen>-1 && cur.kind==='mcq'){
+    h+='<div class="explain">'+esc(cur.item.en)+' = '+meaningOf(cur.item)+'</div>';
+  }
+  if(cur.chosen>-1 && cur.kind==='sentence'){
+    h+='<div class="explain">الإجابة: <b class="en">'+esc(cur.word)+'</b></div>';
+  }
+  if(cur.chosen>-1){
+    h+='<div class="row" style="margin-top:10px"><button class="btn primary wide" data-act="exNext">'+ (E.i+1>=E.items.length?'خلّص واعرض النتيجة':'التالي ←') +'</button></div>';
+  }else if(cur.kind==='recall'){
+    h+='<div class="row" style="margin-top:10px"><button class="btn primary wide" data-act="exSubmit">تحقق</button></div>';
+  }
+  h+='</div>';
+  return h;
+}
+function fmtTime(s){ s=Math.max(0,s|0); const m=Math.floor(s/60), r=s%60; return m+':'+(r<10?'0':'')+r; }
+function examResult(){
+  const E=V.exam;
+  const total=E.items.length;
+  const right=E.items.filter(function(q){ return q.ok; }).length;
+  const pct=Math.round(right*100/total);
+  const grade = pct>=90?'ممتاز':pct>=80?'جيد جدًا':pct>=70?'جيد':pct>=50?'مقبول':'محتاج مراجعة';
+  const cls = pct>=80?'good':pct>=50?'mid':'lowg';
+  let h='<div class="panel"><div class="result">'
+    +'<div class="pct '+cls+'">'+pct+'%</div>'
+    +'<div class="grade '+cls+'">'+grade+'</div>'
+    +'<div class="muted" style="margin-top:6px">'+right+' صح من '+total+' · '+esc(U.title)+'</div>'
+    +'</div>';
+  h+='<div class="grid" style="margin-top:12px">'
+    +'<div class="stat"><b>'+right+'</b><span>إجابات صح</span></div>'
+    +'<div class="stat"><b>'+(total-right)+'</b><span>إجابات غلط</span></div></div>';
+  const wrongs=E.items.filter(function(q){ return !q.ok; });
+  if(wrongs.length){
+    h+='<div class="bookh" style="margin-top:16px">الغلط — راجعه</div>';
+    h+='<div class="tblwrap"><table><thead><tr><th>الإجابة الصح</th><th>اللي اخترته</th></tr></thead><tbody>';
+    wrongs.forEach(function(q){
+      const ans = q.kind==='recall' ? q.item.en : q.options[q.answer];
+      const mine = q.kind==='recall' ? (q.user||'—') : (q.chosen>=0?q.options[q.chosen]:'—');
+      h+='<tr><td class="w en">'+esc(ans)+'</td><td class="muted">'+esc(mine)+'</td></tr>';
+    });
+    h+='</tbody></table></div>';
+    h+='<button class="btn primary wide" style="margin-top:12px" data-act="exDrill">ثبّت الغلط في وضع التثبيت</button>';
+  }else{
+    h+='<div class="explain" style="margin-top:12px"><b>كل الإجابات صح ✓</b> نتيجة كاملة.</div>';
+  }
+  h+='<button class="btn wide ghost" style="margin-top:8px" data-act="exAgain">امتحان جديد</button>';
+  h+='</div>';
+  return h;
+}
+
+/* ---------- drill (تثبيت) ---------- */
+function vDrill(){
+  if(!V.drill){
+    let ids = S.wrong.slice();
+    if(!ids.length) ids = U.items.filter(function(it){ return (S.stats[it.id]&&S.stats[it.id].s>0) && mastery(it.id)<3; }).map(function(i){return i.id;});
+    if(!ids.length){
+      return '<div class="panel"><div class="empty"><span class="big">◎</span>مفيش كلمات محتاجة تثبيت دلوقتي في '+esc(U.title)
+        +'<br><span class="muted">أي غلط في التست أو التسميع بيتضاف هنا تلقائيًا.</span></div>'
+        +'<button class="btn primary wide" data-act="goto" data-v="mcq">جرّب اختيارات</button></div>';
+    }
+    V.drill={ ids:ids, i:0, streak:{}, shown:false, ok:false, user:'', need:3, total:ids.length, cleared:0 };
+    V.drill.streak[ids[0]]=0;
+  }
+  const D=V.drill, id=D.ids[D.i], it=U.byId[id];
+  if(!it){ D.i=0; }
+  const s = D.streak[id]||0;
+  let h='<div class="panel">';
+  h+='<div class="row spread"><b style="font-size:13px">تثبيت — اكتب الكلمة ٣ مرات صح</b><span class="muted">'+ (D.cleared) +' / '+ D.total +'</span></div>';
+  h+='<div class="qtext" style="margin-top:12px">'+ meaningOf(it) +' <span class="muted" style="font-size:12px">'+esc(posLabel(it.pos))+'</span></div>';
+  let dots='<div class="dots" style="margin-bottom:10px">'; for(let i=0;i<D.need;i++) dots+='<i class="'+(i<s?'on':'')+'"></i>'; dots+='</div>';
+  h+=dots;
+  if(!D.shown){
+    h+='<input type="text" id="wIn" placeholder="English word…" autocomplete="off" autocapitalize="off" spellcheck="false">'
+      +'<div class="row" style="margin-top:10px"><button class="btn primary wide" data-act="drillCheck">تحقق</button></div>';
+  }else{
+    h+='<div class="explain">'+(D.ok?'<b>صح ✓</b>':'<b style="color:#ffb4b4">غلط ✗</b>')+' الإجابة: <span class="en" style="font-weight:700">'+esc(it.en)+'</span></div>';
+    h+='<div class="row" style="margin-top:10px;gap:8px">'+speaker(it.en)+'<button class="btn primary wide" data-act="drillNext">التالي ←</button></div>';
+  }
+  h+='</div>';
+  return h;
+}
+
+/* ---------- book ---------- */
+function vBook(){
+  let h='';
+  if(U.items.some(function(i){return i.flag;})){
+    h+='<div class="note" style="margin-bottom:12px">⚠ العلامة دي معناها إن المعنى مقطوع/مش واضح في صورة الكتاب — راجعه من الكتاب وبلّغني.</div>';
+  }
+  U.groups.forEach(function(g){
+    h+='<div class="bookh">'+esc(g.name)+' · '+g.items.length+'</div>';
+    h+='<div class="tblwrap"><table><thead><tr><th>الكلمة</th><th>المعنى</th><th>النوع</th><th></th></tr></thead><tbody>';
+    g.items.forEach(function(r){
+      const flag=r[3]==='!';
+      h+='<tr><td class="w en">'+esc(r[0])+'</td><td>'+(flag?'<span class="flag">⚠</span> ':'')+esc(r[1])+'</td><td class="p">'+esc(r[2]||'')+'</td>'
+        +'<td>'+(SPEECH?'<button class="speak" data-act="say" data-v="'+esc(r[0])+'">🔊</button>':'')+'</td></tr>';
+    });
+    h+='</tbody></table></div>';
+  });
+  if(U.families.length){
+    h+='<div class="bookh">Word Families</div>';
+    h+='<div class="tblwrap"><table><thead><tr><th>الأصل</th><th>الفعل</th><th>الاسم</th><th>الصفة</th></tr></thead><tbody>';
+    U.families.forEach(function(f){
+      const pick=function(p){ return f.cells.filter(function(c){return c[0]===p;}).map(function(c){ return '<div><span class="en">'+esc(c[1])+'</span> <span class="muted">'+esc(c[2])+'</span></div>'; }).join('')||'—'; };
+      h+='<tr><td class="w en">'+esc(f.base)+'</td><td>'+pick('v')+'</td><td>'+pick('n')+'</td><td>'+pick('adj')+'</td></tr>';
+    });
+    h+='</tbody></table></div>';
+  }
+  h+='<div class="bookh">Words, Synonyms &amp; Antonyms</div>';
+  h+='<div class="tblwrap"><table><thead><tr><th>الكلمة</th><th>المرادف</th><th>المضاد</th></tr></thead><tbody>';
+  U.syn.forEach(function(r){
+    h+='<tr><td class="w">'+esc(r[0])+'<div class="muted" style="font-size:11px">'+esc(r[1])+'</div></td>'
+      +'<td><span class="en">'+esc(r[2])+'</span><div class="muted" style="font-size:11px">'+esc(r[4])+'</div></td>'
+      +'<td><span class="en">'+esc(r[3])+'</span><div class="muted" style="font-size:11px">'+esc(r[5])+'</div></td></tr>';
+  });
+  h+='</tbody></table></div>';
+  h+='<div class="bookh">Examples</div><div class="panel">';
+  U.examples.forEach(function(e){ h+='<div class="en" style="direction:ltr;text-align:left;font-size:14px;margin-bottom:8px">'+e[0]+' <span class="muted">'+esc(e[1])+'</span></div>'; });
+  h+='</div>';
+  h+='<div class="bookh">Checkpoint — بالحل</div><div class="panel">';
+  U.checkpoint.forEach(function(c,i){
+    h+='<div style="margin-bottom:12px"><div class="en" style="direction:ltr;text-align:left;font-size:14px;font-weight:600">'+(i+1)+'. '+esc(c.q)+'</div>'
+      +'<div class="en" style="direction:ltr;text-align:left;font-size:13px;color:#bcd0ea">'+c.o.map(function(o,j){ return String.fromCharCode(97+j)+') '+esc(o); }).join('   ')+'</div>'
+      +'<div class="explain" style="margin-top:6px">الإجابة: <b class="en">'+String.fromCharCode(97+c.a)+') '+esc(c.o[c.a])+'</b> — '+esc(c.w)+'</div></div>';
+  });
+  h+='</div>';
+  return h;
+}
+
+/* ---------- stats ---------- */
+function vStats(){
+  const total=U.items.length;
+  const seen=U.items.filter(function(it){ return S.stats[it.id]&&S.stats[it.id].s>0; }).length;
+  const mastered=U.items.filter(function(it){ return mastery(it.id)>=3; }).length;
+  const acc = (S.R+S.W) ? Math.round(S.R*100/(S.R+S.W)) : 0;
+  const need = U.items.filter(function(it){ return (S.stats[it.id]&&S.stats[it.id].s>0) && mastery(it.id)<3; }).length;
+  let h='<div class="panel"><h2><span class="t">▦ إحصائيات '+esc(U.title)+'</span></h2>';
+  h+='<div class="grid">'
+    +'<div class="stat"><b>'+total+'</b><span>كارت في الوحدة</span></div>'
+    +'<div class="stat"><b>'+seen+'</b><span>اتعرفت عليها</span></div>'
+    +'<div class="stat"><b>'+acc+'%</b><span>نسبة الإجابات الصح</span></div>'
+    +'<div class="stat"><b>'+need+'</b><span>محتاجة تثبيت</span></div></div>';
+  h+='<div style="margin-top:14px"><div class="row spread"><span class="muted">اتقنت (٣ إجابات صح متتالية)</span><b>'+mastered+' / '+total+'</b></div>'
+    +'<div class="mbar"><i style="width:'+Math.round(mastered*100/total)+'%"></i></div></div>';
+  h+='<div class="row spread" style="margin-top:14px"><span class="muted">أحسن نتيجة امتحان</span><b>'+(S.best||0)+'%</b></div>';
+  h+='<div class="row spread" style="margin-top:6px"><span class="muted">عدد الامتحانات</span><b>'+(S.exams||0)+'</b></div>';
+  h+='<div class="row spread" style="margin-top:6px"><span class="muted">أيام المذاكرة المتتابعة</span><b>★ '+(S.streak||0)+'</b></div>';
+  h+='</div>';
+  if(S.wrong.length){
+    h+='<div class="panel"><h2><span class="t">كلمات محتاجة مراجعة ('+S.wrong.length+')</span></h2>';
+    h+='<div class="tblwrap"><table><thead><tr><th>الكلمة</th><th>المعنى</th><th></th></tr></thead><tbody>';
+    S.wrong.forEach(function(id){
+      const it=U.byId[id]; if(!it) return;
+      h+='<tr><td class="w en">'+esc(it.en)+'</td><td>'+meaningOf(it)+'</td><td>'+(SPEECH?'<button class="speak" data-act="say" data-v="'+esc(it.en)+'">🔊</button>':'')+'</td></tr>';
+    });
+    h+='</tbody></table></div>';
+    h+='<div class="row" style="margin-top:10px"><button class="btn primary wide" data-act="goto" data-v="drill">ثبّت الكلمات دي</button></div></div>';
+  }
+  h+='<div class="panel"><button class="btn danger wide" data-act="reset">تصفير تقدّم '+esc(U.title)+'</button>'
+    +'<div class="hintline">التصفير بيمسح نتايج الوحدة دي بس، والوحدة التانية بتفضل زي ما هي.</div></div>';
+  return h;
+}
+
+/* ================= actions ================= */
+const H={
+  say:function(v){ speak(v); },
+  filter:function(v){ V.filter=v; if(V.mode==='cards'||V.mode==='recall'||V.mode==='mcq'){ V.card={q:[],i:0,flip:false}; V.quiz=null; } paintHeader(); render(); },
+  dir:function(v){ V.dir=v; V.card.flip=false; paintHeader(); render(); },
+  flip:function(){ V.card.flip=!V.card.flip; render(); },
+  know:function(){ const it=U.byId[V.card.q[V.card.i]]; record(it.id,true); V.card.flip=false; V.card.i++; if(V.mode==='review'){ V.card.q=V.card.q.filter(function(x){return x!==it.id;}); if(V.card.i>0)V.card.i--; } paintHeader(); render(); },
+  dunno:function(){ const it=U.byId[V.card.q[V.card.i]]; record(it.id,false); V.card.flip=false; V.card.i++; paintHeader(); render(); },
+  goto:function(v){ setMode(v); },
+
+  checkRecall:function(){
+    const q=V.quiz, inp=$('wIn'); const val=inp?inp.value:'';
+    if(!val.trim()){ toast('اكتب الكلمة الأول'); return; }
+    q.ok = matchEn(val, q.item.en); q.done=true; q.asked++; if(q.ok) q.right++;
+    record(q.item.id, q.ok); render();
+  },
+  showRecall:function(){ const q=V.quiz; q.ok=false; q.done=true; q.asked++; record(q.item.id,false); render(); },
+  nextRecall:function(){
+    const q=V.quiz; q.i++; if(q.i>=q.pool.length) q.pool=shuffle(q.pool), q.i=0;
+    q.item=q.pool[q.i]; q.done=false; q.ok=false; render();
+  },
+
+  answer:function(v){
+    const q=V.quiz; if(q.shown) return;
+    const i=parseInt(v,10); q.q.chosen=i; q.shown=true; q.asked++;
+    const ok = i===q.q.answer; if(ok) q.right++;
+    const it = q.q.item || itemByWord(q.q.options[q.q.answer]);
+    if(it) record(it.id, ok);
+    render();
+  },
+  nextMcq:function(){
+    const q=V.quiz; q.i++; if(q.i>=q.pool.length) q.pool=shuffle(q.pool), q.i=0;
+    q.q=makeMcq(q.pool[q.i]); q.shown=false; render();
+  },
+  nextSentence:function(){
+    const q=V.quiz; q.i++; if(q.i>=q.pool.length) q.pool=shuffle(q.pool), q.i=0;
+    q.q=makeSentence(q.pool[q.i]); q.shown=false; render();
+  },
+
+  exCount:function(v){ V.exCount=parseInt(v,10); render(); },
+  exTime:function(v){ V.exTime=parseInt(v,10); render(); },
+  exStart:function(){
+    const count = V.exCount||20, mins = (V.exTime===undefined?10:V.exTime);
+    const qs=buildExam(count);
+    V.exam={ items:qs, i:0, done:false, left:mins*60, limit:mins>0, timer:null };
+    if(V.exam.limit){
+      V.exam.timer=setInterval(function(){
+        if(!V.exam) return;
+        V.exam.left--;
+        const t=$('tmr');
+        if(t){ t.textContent=fmtTime(V.exam.left); if(V.exam.left<=30) t.classList.add('low'); }
+        if(V.exam.left<=0){ clearInterval(V.exam.timer); V.exam.timer=null; finishExam(); }
+      },1000);
+    }
+    render();
+  },
+  exAnswer:function(v){
+    const E=V.exam; if(!E||E.done) return;
+    const cur=E.items[E.i]; if(cur.chosen>-1) return;
+    const i=parseInt(v,10); cur.chosen=i; cur.ok=(i===cur.answer);
+    const it = cur.item || itemByWord(cur.options[cur.answer]);
+    if(it) record(it.id, cur.ok);
+    render();
+  },
+  exSubmit:function(){
+    const E=V.exam, cur=E.items[E.i]; const inp=$('wIn'); const val=inp?inp.value:'';
+    if(!val.trim()){ toast('اكتب الكلمة الأول'); return; }
+    cur.user=val; cur.ok=matchEn(val, cur.item.en); cur.chosen=0;
+    record(cur.item.id, cur.ok); render();
+  },
+  exNext:function(){
+    const E=V.exam; E.i++;
+    if(E.i>=E.items.length) finishExam(); else render();
+  },
+  exAgain:function(){ V.exam=null; render(); },
+  exDrill:function(){
+    const E=V.exam;
+    const ids=[]; E.items.forEach(function(q){ if(!q.ok){ const id=q.item?q.item.id:null; if(id&&ids.indexOf(id)<0) ids.push(id); } });
+    if(V.exam.timer) clearInterval(V.exam.timer);
+    V.exam=null; V.mode='drill';
+    V.drill = ids.length ? { ids:ids, i:0, streak:{}, shown:false, ok:false, user:'', need:3, total:ids.length, cleared:0 } : null;
+    paintHeader(); render();
+  },
+
+  drillCheck:function(){
+    const D=V.drill, id=D.ids[D.i], it=U.byId[id], inp=$('wIn'); const val=inp?inp.value:'';
+    if(!val.trim()){ toast('اكتب الكلمة الأول'); return; }
+    const ok=matchEn(val,it.en); D.ok=ok; D.user=val; D.shown=true;
+    if(ok){ D.streak[id]=(D.streak[id]||0)+1; record(id,true); }
+    else { D.streak[id]=0; record(id,false); }
+    render();
+  },
+  drillNext:function(){
+    const D=V.drill, id=D.ids[D.i];
+    D.shown=false;
+    if((D.streak[id]||0)>=D.need){
+      D.cleared++; D.ids.splice(D.i,1);
+      if(!D.ids.length){ V.drill=null; paintHeader(); render(); return; }
+      if(D.i>=D.ids.length) D.i=0;
+    }else{
+      D.i=(D.i+1)%D.ids.length;
+    }
+    paintHeader(); render();
+  },
+
+  reset:function(){
+    if(!confirm('تصفير تقدّم '+U.title+'؟ النتايج والإحصائيات هتتمسح للوحدة دي بس.')) return;
+    S=freshState(); saveState(); paintHeader(); render(); toast('تم التصفير');
+  }
+};
+document.addEventListener('click', function(e){
+  const b=e.target.closest('[data-act]');
+  if(!b) return;
+  const act=b.getAttribute('data-act');
+  if(H[act]){ e.preventDefault(); H[act](b.getAttribute('data-v'), b); }
+});
+document.addEventListener('keydown', function(e){
+  if(e.key!=='Enter') return;
+  const t=e.target;
+  if(!t||t.tagName!=='INPUT') return;
+  if(V.mode==='recall') H.checkRecall();
+  else if(V.mode==='drill') H.drillCheck();
+  else if(V.mode==='exam'){ const E=V.exam; if(E&&!E.done&&E.items[E.i].kind==='recall'&&E.items[E.i].chosen<0) H.exSubmit(); else if(E&&!E.done&&E.items[E.i].chosen>-1) H.exNext(); }
+});
+
+/* ================= exam builder ================= */
+function buildExam(count){
+  const words=U.items;
+  const total=Math.min(count, Math.max(10, words.length));
+  const nSentence=Math.min(Math.round(total*0.25), U.sentences.length);
+  const nRecall=Math.min(Math.round(total*0.25), words.length);
+  const nMcq=total-nSentence-nRecall;
+  const qs=[];
+  const wp=shuffle(words);
+  for(let i=0;i<nMcq;i++) qs.push(makeMcq(wp[i%wp.length]));
+  const sp=shuffle(U.sentences);
+  for(let i=0;i<nSentence;i++) qs.push(makeSentence(sp[i%sp.length]));
+  for(let i=0;i<nRecall;i++){
+    const it=wp[(nMcq+i)%wp.length];
+    qs.push({ kind:'recall', item:it, chosen:-1, ok:false, user:'' });
+  }
+  return shuffle(qs);
+}
+function finishExam(){
+  const E=V.exam; if(!E) return;
+  E.done=true;
+  if(E.timer){ clearInterval(E.timer); E.timer=null; }
+  const right=E.items.filter(function(q){return q.ok;}).length;
+  const pct=Math.round(right*100/E.items.length);
+  S.exams=(S.exams||0)+1;
+  if(pct>(S.best||0)) S.best=pct;
+  saveState(); paintHeader(); render();
+}
+
+/* ================= boot ================= */
+function migrateOld(){
+  try{
+    const raw=localStorage.getItem('u7p2_vocab_v1');
+    if(!raw) return;
+    if(localStorage.getItem(LS_PREFIX+'u7')) return;
+    const old=JSON.parse(raw);
+    const u7=UNITS.filter(function(u){return u.id==='u7';})[0];
+    const s2=freshState();
+    s2.R=old.R||0; s2.W=old.W||0; s2.streak=old.streak||0; s2.last=old.last||'';
+    const map=function(oldId){
+      const i=String(oldId).indexOf(':');
+      if(i<0) return null;
+      const g=String(oldId).slice(0,i), w=String(oldId).slice(i+1).toLowerCase();
+      const hit=u7.items.filter(function(it){ return it.g===g && it.en.toLowerCase()===w; })[0];
+      return hit?hit.id:null;
+    };
+    Object.keys(old.stats||{}).forEach(function(k){
+      const nid=map(k); if(!nid) return;
+      const o=old.stats[k]||{};
+      s2.stats[nid]={ s:o.s||0, r:o.r||0, w:o.w||0, m:0 };
+    });
+    (old.wrong||[]).forEach(function(k){ const nid=map(k); if(nid && s2.wrong.indexOf(nid)<0) s2.wrong.push(nid); });
+    localStorage.setItem(LS_PREFIX+'u7', JSON.stringify(s2));
+  }catch(e){}
+}
+migrateOld();
+
+let startId=UNITS[0].id;
+try{ const saved=localStorage.getItem(LS_UNIT); if(saved && UNITS.some(function(u){return u.id===saved;})) startId=saved; }catch(e){}
+U=CUR(startId); S=loadState(U);
+V.exCount=20; V.exTime=10;
+paintHeader(); render();
+
+/* service worker (offline) */
+if('serviceWorker' in navigator){
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js', {scope:'./'}).catch(function(){});
+  });
+}
+})();
 </script>
 </body>
 </html>
-
