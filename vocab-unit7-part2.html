@@ -766,10 +766,11 @@ function playAudioUrl(url,onFail,onPlay){
   let failed=false;
   const fail=function(reason){ if(failed) return; failed=true; clearTimeout(el._failTimer); onFail(reason||'fail'); };
   el.onerror=fail;
-  el.onplaying=function(){ clearTimeout(el._failTimer); if(onPlay) onPlay(); };
-  try{ el.playbackRate=speechRate; }catch(e){}
+  el.onplaying=function(){ clearTimeout(el._failTimer); if(onPlay) onPlay(); }
   try{ el.preservesPitch=true; }catch(e){}
   el.src=url;
+  // السرعة بتتظبط بعد تعيين src — المتصفح بيرجّعها 1 لما الـsrc يتغيّر
+  try{ el.defaultPlaybackRate=speechRate; el.playbackRate=speechRate; }catch(e){}
   currentAudio=el;
   let p=null;
   try{ p=el.play(); }catch(e){ fail(e&&e.name==='NotAllowedError'?'blocked':'fail'); return; }
@@ -1658,7 +1659,7 @@ if('serviceWorker' in navigator){
 }
 })();
 </script>
-<footer class="version">v3.5 · نطق عربي + صوت محسّن</footer>
+<footer class="version">v3.6 · نطق عربي + صوت محسّن</footer>
 </body>
 </html>
 
