@@ -627,8 +627,10 @@ try{
 }catch(e){ speechRate=DEFAULT_SPEECH_RATE; }
 let cachedSpeechVoices=[];
 let speechVoicesReady=false;
+let speechVoiceWaitDone=false;
 let pendingSpeechVoiceWaiters=[];
 let speechRequestId=0;
+const SPEECH_VOICE_WAIT_MS=2000;
 function normalizedVoiceLang(v){
   return String((v&&v.lang)||'').replace(/_/g,'-').toLowerCase();
 }
@@ -649,29 +651,31 @@ function bestVoice(list){
 function isArabicText(text){
   return /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(String(text));
 }
-function refreshSpeechVoices(markReady){
+function refreshSpeechVoices(){
   if(!SPEECH) return cachedSpeechVoices;
   try{
     const voices=speechSynthesis.getVoices()||[];
-    if(voices.length) cachedSpeechVoices=voices;
-    if(voices.length||markReady) speechVoicesReady=true;
-  }catch(e){if(markReady) speechVoicesReady=true;}
+    // أندرويد كروم بيرجّع [] في أول نداء وبيبعت voiceschanged بعدين — منعلنش الجاهزية إلا لما الأصوات تيجي فعلاً
+    if(voices.length){ cachedSpeechVoices=voices; speechVoicesReady=true; speechVoiceWaitDone=true; }
+  }catch(e){}
   return cachedSpeechVoices;
 }
 function handleSpeechVoicesChanged(){
-  refreshSpeechVoices(true);
+  refreshSpeechVoices();
+  if(!cachedSpeechVoices.length) return;
   const waiting=pendingSpeechVoiceWaiters.slice();
   pendingSpeechVoiceWaiters=[];
   waiting.forEach(function(done){done();});
 }
 if(SPEECH){
-  refreshSpeechVoices(false);
+  refreshSpeechVoices();
   if(typeof speechSynthesis.addEventListener==='function') speechSynthesis.addEventListener('voiceschanged',handleSpeechVoicesChanged);
   else speechSynthesis.onvoiceschanged=handleSpeechVoicesChanged;
 }
 function waitForSpeechVoices(){
-  const voices=refreshSpeechVoices(false);
+  const voices=refreshSpeechVoices();
   if(voices.length||speechVoicesReady) return Promise.resolve(voices);
+  if(speechVoiceWaitDone) return Promise.resolve(voices);
   return new Promise(function(resolve){
     let settled=false,timer=null;
     const done=function(){
@@ -680,10 +684,12 @@ function waitForSpeechVoices(){
       if(timer) clearTimeout(timer);
       const index=pendingSpeechVoiceWaiters.indexOf(done);
       if(index>=0) pendingSpeechVoiceWaiters.splice(index,1);
-      resolve(refreshSpeechVoices(true));
+      const v=refreshSpeechVoices();
+      if(!v.length) speechVoiceWaitDone=true;
+      resolve(v);
     };
     pendingSpeechVoiceWaiters.push(done);
-    timer=setTimeout(done,900);
+    timer=setTimeout(done,SPEECH_VOICE_WAIT_MS);
   });
 }
 function selectVoice(text,voices){
@@ -713,70 +719,163 @@ function setSpeechRate(value){
   if(!SPEECH_RATES.some(function(r){return r.value===rate;})) return;
   speechRate=rate;
   try{localStorage.setItem(SPEECH_RATE_KEY,String(rate));}catch(e){}
+  if(currentAudio){ try{ currentAudio.playbackRate=rate; }catch(e){} }
   document.querySelectorAll('.speed-btn').forEach(function(button){
     const selected=Number(button.getAttribute('data-v'))===speechRate;
     button.classList.toggle('on',selected);
     button.setAttribute('aria-pressed',selected?'true':'false');
   });
 }
-let speechTimer=null, speechRetryTimer=null;
+let speechTimer=null, speechRetryTimer=null, currentAudio=null;
+const AUDIO_CACHE_NAME='vocab-u7p2-audio-v1';
+const AUDIO_MAP_KEY='mh_vocab_audio_map';
+
+function stopSpeech(){
+  try{
+    if(speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending||speechSynthesis.paused)) speechSynthesis.cancel();
+  }catch(e){}
+  if(currentAudio){ try{ currentAudio.pause(); currentAudio.currentTime=0; }catch(e){} }
+}
+function audioMapLoad(){ try{ return JSON.parse(localStorage.getItem(AUDIO_MAP_KEY)||'{}')||{}; }catch(e){ return {}; } }
+function audioMapSave(m){ try{ localStorage.setItem(AUDIO_MAP_KEY,JSON.stringify(m)); }catch(e){} }
+function ttsAudioEl(){
+  let el=document.getElementById('ttsAudio');
+  if(!el){
+    el=document.createElement('audio');
+    el.id='ttsAudio';
+    el.setAttribute('playsinline','');
+    el.preload='auto';
+    el.style.display='none';
+    document.body.appendChild(el);
+  }
+  return el;
+}
+function warmAudioCache(url){
+  if(!url||!('caches' in window)) return;
+  try{
+    caches.open(AUDIO_CACHE_NAME).then(function(c){
+      return c.match(url).then(function(hit){
+        if(hit) return null;
+        return fetch(url,{mode:'no-cors'}).then(function(r){ return c.put(url,r); });
+      });
+    }).catch(function(){});
+  }catch(e){}
+}
+function playAudioUrl(url,onFail){
+  const el=ttsAudioEl();
+  let failed=false;
+  const fail=function(){ if(failed) return; failed=true; onFail(); };
+  el.onerror=fail;
+  try{ el.playbackRate=speechRate; }catch(e){}
+  try{ el.preservesPitch=true; }catch(e){}
+  el.src=url;
+  currentAudio=el;
+  let p=null;
+  try{ p=el.play(); }catch(e){ fail(); return; }
+  if(p&&p.catch) p.catch(fail);
+  warmAudioCache(url);
+}
+function googleAudioUrl(word){
+  return 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q='+encodeURIComponent(word);
+}
+function dictionaryAudioUrl(word){
+  return fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(word),{mode:'cors'})
+    .then(function(r){ if(!r||!r.ok) throw new Error('bad'); return r.json(); })
+    .then(function(data){
+      const list=Array.isArray(data)?data:[];
+      for(let i=0;i<list.length;i++){
+        const ph=(list[i]&&list[i].phonetics)||[];
+        for(let j=0;j<ph.length;j++){
+          const a=ph[j]&&ph[j].audio;
+          if(a) return a;
+        }
+      }
+      throw new Error('noaudio');
+    });
+}
+/* الكلمة بتتدور بالإنجليزي (مش بالعربي) — ولو مفيش صوت على الجهاز بنجيب الصوت أونلاين */
+function speakOnline(word,requestId){
+  if(requestId!==speechRequestId) return;
+  const key=String(word).toLowerCase().replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim();
+  const map=audioMapLoad();
+  const toGoogle=function(){
+    if(requestId!==speechRequestId) return;
+    playAudioUrl(googleAudioUrl(word),function(){
+      if(requestId!==speechRequestId) return;
+      toast('الصوت مش شغال دلوقتي — اتأكد من النت وجرّب تاني');
+    });
+  };
+  const fromDictionary=function(){
+    dictionaryAudioUrl(word).then(function(url){
+      if(requestId!==speechRequestId) return;
+      if(!url){ toGoogle(); return; }
+      if(key){ map[key]=url; audioMapSave(map); }
+      playAudioUrl(url,function(){ if(requestId===speechRequestId) toGoogle(); });
+    }).catch(function(){ if(requestId===speechRequestId) toGoogle(); });
+  };
+  const saved=key?map[key]:'';
+  if(saved){ playAudioUrl(saved,function(){ if(requestId===speechRequestId) fromDictionary(); }); return; }
+  fromDictionary();
+}
+function speakWithVoice(value,voice,requestId,isRetry){
+  if(requestId!==speechRequestId) return;
+  let started=false;
+  const u=new SpeechSynthesisUtterance(value);
+  u.lang=voice&&voice.lang?voice.lang:'en-US';
+  u.rate=speechRate;
+  u.pitch=1;
+  u.volume=1;
+  if(voice) u.voice=voice;
+  u.onstart=function(){ started=true; };
+  u.onend=function(){ started=true; };
+  u.onerror=function(ev){
+    const err=String((ev&&ev.error)||'');
+    if(err==='interrupted'||err==='canceled'||err==='cancel') return;
+    if(requestId!==speechRequestId) return;
+    if(err==='not-allowed'){ speakOnline(value,requestId); return; }
+    if(err==='language-unavailable'||err==='voice-unavailable'||err==='audio-busy'){
+      if(!isRetry) speakWithVoice(value,voice,requestId,true);
+      else speakOnline(value,requestId);
+      return;
+    }
+    toast('الصوت مش قادر يشتغل — دوس تاني');
+  };
+  try{ speechSynthesis.speak(u); }
+  catch(e){ speakOnline(value,requestId); return; }
+  clearTimeout(speechRetryTimer);
+  if(!isRetry){
+    speechRetryTimer=setTimeout(function(){
+      if(requestId!==speechRequestId||started) return;
+      if(speechSynthesis.speaking||speechSynthesis.pending) return;
+      try{ speechSynthesis.cancel(); }catch(e){}
+      speakWithVoice(value,voice,requestId,true);
+    },650);
+  }
+}
 function speak(text){
-  if(!SPEECH){ toast('المتصفح ده مش بيدعم النطق الصوتي'); return; }
   const value=String(text==null?'':text).trim();
   if(!value) return;
   const arabic=isArabicText(value);
   const requestId=++speechRequestId;
-  // إلغاء أي صوت شغال الأول — يمنع تداخل الأصوات عند الضغط المتكرر
-  try{
-    if(speechSynthesis.speaking||speechSynthesis.pending||speechSynthesis.paused) speechSynthesis.cancel();
-    if(speechSynthesis.paused) speechSynthesis.resume();
-  }catch(e){}
   clearTimeout(speechTimer); clearTimeout(speechRetryTimer);
+  stopSpeech();
   // فاصل صغير بعد الإلغاء: كروم على أندرويد بيسيب أول تشغيل لو اتنفذ في نفس اللحظة
-  speechTimer=setTimeout(function(){ startSpeech(value,arabic,requestId,false); },70);
-}
-function startSpeech(value,arabic,requestId,isRetry){
-  if(requestId!==speechRequestId) return;
-  waitForSpeechVoices().then(function(voices){
+  speechTimer=setTimeout(function(){
     if(requestId!==speechRequestId) return;
-    const voice=selectVoice(value,voices);
-    if(!arabic&&!voice&&voices.length){
-      toast('مفيش صوت إنجليزي على الجهاز — نزّل صوت إنجليزي من إعدادات الجهاز');
+    if(!SPEECH){
+      if(arabic){ toast('المتصفح ده مش بيدعم النطق الصوتي'); return; }
+      speakOnline(value,requestId);
       return;
     }
-    let started=false;
-    const u=new SpeechSynthesisUtterance(value);
-    u.lang=voice&&voice.lang ? voice.lang : (arabic?'ar-EG':'en-US');
-    u.rate=speechRate;
-    u.pitch=1;
-    u.volume=1;
-    if(voice) u.voice=voice;
-    u.onstart=function(){ started=true; };
-    u.onend=function(){ started=true; };
-    u.onerror=function(ev){
-      const err=String((ev&&ev.error)||'');
-      if(err==='interrupted'||err==='canceled'||err==='cancel') return;
+    waitForSpeechVoices().then(function(voices){
       if(requestId!==speechRequestId) return;
-      if(err==='not-allowed') toast('المتصفح مانع الصوت — دوس على الصفحة الأول واسمح بالصوت');
-      else if(err==='audio-busy') toast('الجهاز مشغول بصوت تاني — استنى لحظة وجرّب');
-      else toast('الصوت مش قادر يشتغل — دوس تاني');
-    };
-    try{
-      speechSynthesis.speak(u);
-    }catch(e){
-      toast('الصوت مش قادر يشتغل — دوس تاني');
-      return;
-    }
-    if(!isRetry){
-      clearTimeout(speechRetryTimer);
-      speechRetryTimer=setTimeout(function(){
-        if(requestId!==speechRequestId||started) return;
-        if(speechSynthesis.speaking||speechSynthesis.pending) return;
-        try{ speechSynthesis.cancel(); }catch(e){}
-        startSpeech(value,arabic,requestId,true);
-      },650);
-    }
-  });
+      const voice=selectVoice(value,voices);
+      if(voice){ speakWithVoice(value,voice,requestId,false); return; }
+      if(arabic){ toast('النطق العربي محتاج صوت عربي على الجهاز'); return; }
+      // مفيش صوت إنجليزي على الجهاز — بنجيب الصوت أونلاين بدل ما نوقف
+      speakOnline(value,requestId);
+    });
+  },70);
 }
 
 /* ================= unit model ================= */
@@ -1534,7 +1633,7 @@ if('serviceWorker' in navigator){
 }
 })();
 </script>
-<footer class="version">v3.0 · نطق عربي + صوت محسّن</footer>
+<footer class="version">v3.1 · نطق عربي + صوت محسّن</footer>
 </body>
 </html>
 
