@@ -764,8 +764,9 @@ function warmAudioCache(url){
 function playAudioUrl(url,onFail){
   const el=ttsAudioEl();
   let failed=false;
-  const fail=function(){ if(failed) return; failed=true; onFail(); };
+  const fail=function(){ if(failed) return; failed=true; clearTimeout(el._failTimer); onFail(); };
   el.onerror=fail;
+  el.onstalled=fail;
   try{ el.playbackRate=speechRate; }catch(e){}
   try{ el.preservesPitch=true; }catch(e){}
   el.src=url;
@@ -773,10 +774,18 @@ function playAudioUrl(url,onFail){
   let p=null;
   try{ p=el.play(); }catch(e){ fail(); return; }
   if(p&&p.catch) p.catch(fail);
+  // لو الملف اتعطل من غير ما يرجع خطأ صريح، بنجرّب المصدر اللي بعده
+  clearTimeout(el._failTimer);
+  el._failTimer=setTimeout(function(){
+    if(el.error||el.readyState<2) fail();
+  },4000);
   warmAudioCache(url);
 }
 function googleAudioUrl(word){
   return 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q='+encodeURIComponent(word);
+}
+function youdaoAudioUrl(word){
+  return 'https://dict.youdao.com/dictvoice?type=2&audio='+encodeURIComponent(word);
 }
 function dictionaryAudioUrl(word){
   return fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(word),{mode:'cors'})
@@ -798,24 +807,35 @@ function speakOnline(word,requestId){
   if(requestId!==speechRequestId) return;
   const key=String(word).toLowerCase().replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim();
   const map=audioMapLoad();
-  const toGoogle=function(){
-    if(requestId!==speechRequestId) return;
-    playAudioUrl(googleAudioUrl(word),function(){
-      if(requestId!==speechRequestId) return;
-      toast('الصوت مش شغال دلوقتي — اتأكد من النت وجرّب تاني');
-    });
-  };
-  const fromDictionary=function(){
+  const attempts=[];
+  const saved=key?map[key]:'';
+  if(saved){
+    attempts.push(function(next){ playAudioUrl(saved,next); });
+  }
+  // ١) قاموس أونلاين بيرجّع mp3 حقيقي
+  attempts.push(function(next){
     dictionaryAudioUrl(word).then(function(url){
       if(requestId!==speechRequestId) return;
-      if(!url){ toGoogle(); return; }
+      if(!url){ next(); return; }
       if(key){ map[key]=url; audioMapSave(map); }
-      playAudioUrl(url,function(){ if(requestId===speechRequestId) toGoogle(); });
-    }).catch(function(){ if(requestId===speechRequestId) toGoogle(); });
+      playAudioUrl(url,next);
+    }).catch(function(){ next(); });
+  });
+  // ٢) مصدر نطق إنجليزي مباشر
+  attempts.push(function(next){ playAudioUrl(youdaoAudioUrl(word),next); });
+  // ٣) جوجل كبديل أخير
+  attempts.push(function(next){ playAudioUrl(googleAudioUrl(word),next); });
+
+  let i=0;
+  const step=function(){
+    if(requestId!==speechRequestId) return;
+    if(i>=attempts.length){
+      toast('الصوت مش شغال دلوقتي — اتأكد من النت وجرّب تاني');
+      return;
+    }
+    attempts[i++](function(){ if(requestId===speechRequestId) step(); });
   };
-  const saved=key?map[key]:'';
-  if(saved){ playAudioUrl(saved,function(){ if(requestId===speechRequestId) fromDictionary(); }); return; }
-  fromDictionary();
+  step();
 }
 function speakWithVoice(value,voice,requestId,isRetry){
   if(requestId!==speechRequestId) return;
@@ -1633,7 +1653,7 @@ if('serviceWorker' in navigator){
 }
 })();
 </script>
-<footer class="version">v3.1 · نطق عربي + صوت محسّن</footer>
+<footer class="version">v3.2 · نطق عربي + صوت محسّن</footer>
 </body>
 </html>
 

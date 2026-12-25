@@ -2,9 +2,9 @@
    Service worker — offline support for the vocabulary page
    Cache name is versioned: bump CACHE when the page changes.
    ============================================================ */
-const CACHE = 'vocab-u7p2-v7';
+const CACHE = 'vocab-u7p2-v8';
 const AUDIO_CACHE = 'vocab-u7p2-audio-v1';
-const AUDIO_HOSTS = /^(api\.dictionaryapi\.dev|translate\.google\.com)$/;
+const AUDIO_HOSTS = /^(api\.dictionaryapi\.dev|translate\.google\.com|dict\.youdao\.com)$/;
 const CORE = [
   './vocab-unit7-part2.html',
   './manifest.json',
