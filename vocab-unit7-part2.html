@@ -761,11 +761,12 @@ function warmAudioCache(url){
     }).catch(function(){});
   }catch(e){}
 }
-function playAudioUrl(url,onFail){
+function playAudioUrl(url,onFail,onPlay){
   const el=ttsAudioEl();
   let failed=false;
   const fail=function(reason){ if(failed) return; failed=true; clearTimeout(el._failTimer); onFail(reason||'fail'); };
   el.onerror=fail;
+  el.onplaying=function(){ clearTimeout(el._failTimer); if(onPlay) onPlay(); };
   try{ el.playbackRate=speechRate; }catch(e){}
   try{ el.preservesPitch=true; }catch(e){}
   el.src=url;
@@ -777,7 +778,7 @@ function playAudioUrl(url,onFail){
   clearTimeout(el._failTimer);
   el._failTimer=setTimeout(function(){
     if(el.error||el.readyState<2) fail();
-  },4000);
+  },2500);
   warmAudioCache(url);
 }
 function googleAudioUrl(word){
@@ -809,15 +810,16 @@ function speakOnline(word,requestId){
   const attempts=[];
   const saved=key?map[key]:'';
   if(saved){
-    attempts.push(function(next){ playAudioUrl(saved,next); });
+    attempts.push(function(next){
+      playAudioUrl(saved,function(){ if(key){ delete map[key]; audioMapSave(map); } next(); });
+    });
   }
   // ١) قاموس أونلاين بيرجّع mp3 حقيقي
   attempts.push(function(next){
     dictionaryAudioUrl(word).then(function(url){
       if(requestId!==speechRequestId) return;
       if(!url){ next(); return; }
-      if(key){ map[key]=url; audioMapSave(map); }
-      playAudioUrl(url,next);
+      playAudioUrl(url,next,function(){ if(key){ map[key]=url; audioMapSave(map); } });
     }).catch(function(){ next(); });
   });
   // ٢) مصدر نطق إنجليزي مباشر
@@ -1656,7 +1658,7 @@ if('serviceWorker' in navigator){
 }
 })();
 </script>
-<footer class="version">v3.4 · نطق عربي + صوت محسّن</footer>
+<footer class="version">v3.5 · نطق عربي + صوت محسّن</footer>
 </body>
 </html>
 
