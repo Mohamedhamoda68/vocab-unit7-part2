@@ -764,15 +764,15 @@ function warmAudioCache(url){
 function playAudioUrl(url,onFail){
   const el=ttsAudioEl();
   let failed=false;
-  const fail=function(){ if(failed) return; failed=true; clearTimeout(el._failTimer); onFail(); };
+  const fail=function(reason){ if(failed) return; failed=true; clearTimeout(el._failTimer); onFail(reason||'fail'); };
   el.onerror=fail;
   try{ el.playbackRate=speechRate; }catch(e){}
   try{ el.preservesPitch=true; }catch(e){}
   el.src=url;
   currentAudio=el;
   let p=null;
-  try{ p=el.play(); }catch(e){ fail(); return; }
-  if(p&&p.catch) p.catch(fail);
+  try{ p=el.play(); }catch(e){ fail(e&&e.name==='NotAllowedError'?'blocked':'fail'); return; }
+  if(p&&p.catch) p.catch(function(err){ fail(err&&err.name==='NotAllowedError'?'blocked':'fail'); });
   // لو الملف اتعطل من غير ما يرجع خطأ صريح، بنجرّب المصدر اللي بعده
   clearTimeout(el._failTimer);
   el._failTimer=setTimeout(function(){
@@ -832,7 +832,11 @@ function speakOnline(word,requestId){
       toast('الصوت مش شغال دلوقتي — اتأكد من النت وجرّب تاني');
       return;
     }
-    attempts[i++](function(){ if(requestId===speechRequestId) step(); });
+    attempts[i++](function(reason){
+      if(requestId!==speechRequestId) return;
+      if(reason==='blocked'){ toast('دوس على زرار الصوت تاني عشان المتصفح يسمح بالصوت'); return; }
+      step();
+    });
   };
   step();
 }
@@ -1652,7 +1656,7 @@ if('serviceWorker' in navigator){
 }
 })();
 </script>
-<footer class="version">v3.3 · نطق عربي + صوت محسّن</footer>
+<footer class="version">v3.4 · نطق عربي + صوت محسّن</footer>
 </body>
 </html>
 
