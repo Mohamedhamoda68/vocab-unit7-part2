@@ -25,6 +25,12 @@ body{
   min-height:100vh;
 }
 .en{direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Roboto,Arial,sans-serif}
+/* النطق التقريبي بالعربي — تحت الكلمة الإنجليزية */
+.pron{direction:rtl;unicode-bidi:isolate;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;font-size:11.5px;line-height:1.45;color:#a78bfa;font-weight:600;margin-top:2px}
+.pron.big{font-size:15px;margin-top:6px}
+.fcard .pron{max-width:100%}
+td .pron{font-size:11px;margin-top:1px}
+.explain .pron{display:inline-block;margin-right:6px}
 .wrap{max-width:760px;margin:0 auto}
 
 /* ===== header ===== */
@@ -85,7 +91,9 @@ main{padding:14px;max-width:760px;margin:0 auto}
 .speak{background:#22304a;border:1px solid var(--line);border-radius:10px;color:var(--accent2);width:34px;height:34px;font-size:15px;cursor:pointer;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center}
 .speak:active{transform:scale(.94)}
 .speech-controls{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;max-width:100%}
-.speed-btn{background:#172237;border:1px solid var(--line);border-radius:8px;color:var(--dim);font:inherit;font-size:10px;line-height:1.2;padding:5px 6px;cursor:pointer;white-space:nowrap}
+.speedbar{display:flex;align-items:center;gap:6px;padding:0 14px 8px;font-size:11.5px;color:var(--dim);flex-wrap:wrap}
+.speedbar .lbl{font-weight:600}
+.speed-btn{background:#172237;border:1px solid var(--line);border-radius:8px;color:var(--dim);font:inherit;font-size:11px;line-height:1.2;padding:5px 9px;cursor:pointer;white-space:nowrap}
 .speed-btn.on{background:#163b2a;border-color:#2f7d55;color:#d9ffe7;font-weight:700}
 .speed-btn:active{transform:scale(.96)}
 .version{max-width:760px;margin:12px auto 0;padding:0 14px;text-align:center;color:var(--dim2);font-size:10px}
@@ -177,6 +185,7 @@ td.p{color:var(--dim2);font-size:11.5px;white-space:nowrap}
   </div>
   <div class="units wrap" id="unitTabs"></div>
   <div class="pbar"><i id="pbar"></i></div>
+  <div class="speedbar wrap" id="speedBar"></div>
 </header>
 
 <div class="modes" id="modeBar"></div>
@@ -564,6 +573,38 @@ function matchEn(user, answer){
 }
 function posLabel(p){ return (p||'').replace(/[()]/g,'').replace(/\s+/g,' ').trim().toUpperCase(); }
 
+/* ================= النطق التقريبي بالعربي ================= */
+const PRON = {"Babylon": "بابِلون","Canal": "كَنال","Euphrates": "يوفريتيز","Island": "آيلَند","Mediterranean Sea": "مِدِترَينيَن سي","Mesopotamia": "ميسوبوتيميا","Middle East": "مِدل إيست","Tigris": "تايجرِس","abundant": "أبَندَنت","access": "أكسِس","access to": "أكسِس تو","accessible": "أكسِسِبل","achievement": "أتشيفمِنت","add": "آد","admirable": "أدمِربل","advantage": "أدفانتِج","advantages": "أدفانتِجِز","agricultural": "أجريكَلتشَرَل","alarm": "ألارم","almost": "أولموست","anxiety": "أنجْزايِتي","arrangement": "أرينجمِنت","assist": "أسِست","assure": "أشور","astronomer": "أسترونومَر","at": "آت","attend": "أتِند","attendance": "أتِندَنس","attendant": "أتِندَنت","attentive": "أتِنتِڤ","back": "باك","barren": "بارِن","base": "بيس","basic": "بيسِك","beyond": "بيوند","biographical": "بايوجرافيكل","blessed": "بلِسِد","board": "بورد","bodily": "بودِلي","bridge": "برِج","calmness": "كالمْنِس","campaign": "كامبين","challenging": "تشالِنجِنج","change someone's view": "تشينج سَموانز ڤيو","chart": "تشارت","check": "تشيك","checklist": "تشيكلِست","circle": "سيركل","civilization": "سِڤِلَيزيشِن","clay tablets": "كلي تابليتس","cleanliness": "كلينلينِس","collapse": "كولابس","come over": "كَم أوڤَر","common": "كومِن","confident": "كونفِدِنت","confluence": "كونفلوِنس","confusion": "كونفيوجِن","connect": "كونِكت","connected": "كونِكتِد","connection": "كونِكشِن","connector": "كونِكتَر","continent": "كونْتِنِنت","contrast": "كونتراست","convince": "كونڤِنس","corporal": "كوربَرَل","create": "كرييت","creation": "كرييشِن","creative": "كرييتِڤ","creator": "كرييتَر","critical": "كريتِكل","crossroads": "كروسروودز","crucial": "كروشِل","cultural exchange": "كَلتشَرَل إكسْتشينج","culture": "كَلتشَر","dangerously": "دينجَرَسلي","decrease": "ديكريس","depart": "دِبارت","departure": "دِبارتشَر","deprive": "دِبرايڤ","difference": "دِفرِنس","difficult": "دِفِكَلت","diminish": "دِمِنِش","discourage": "دِسكَرِج","disorder": "دِسأوردَر","disorganization": "دِسأورجَنَيزيشِن","dissuade": "دِسويد","distinctive": "دِستِنكتِڤ","divergence": "دايڤِرجِنس","downplay": "داونبلي","drainage": "درينِج","dull": "دَل","ease": "إيز","easier": "إيزيَر","easy": "إيزي","eliminate": "إلِمنيت","eliminated": "إلِمنيتِد","elimination": "إلِمنيشِن","eliminative": "إلِمنيتِڤ","embarrassed": "إمبارِست","emphasis": "إمفَسِس","emphasize": "إمفَسايز","emphatic": "إمفاتِك","enclose": "إنكلوز","enjoy": "إنجوي","equally": "إيكوالي","equip": "إكوِب","error": "إرَر","essential": "إسِنشَل","essentials": "إسِنشَلز","exchange": "إكسْتشينج","experience ... in person": "إكسْبيريِنس ... إن بيرسِن","extra": "إكسترَ","facilitate": "فَسِلِتيت","facilitation": "فَسِلِتيشِن","facilitative": "فَسِلِتيتِڤ","facilitator": "فَسِلِتيتَر","feature": "فيتشَر","fertile": "فِرتايْل","fertile soil": "فِرتايْل سويْل","fertilizer": "فِرتِلايزَر","flow": "فلو","focus on": "فوكَس أون","for": "فور","foundation": "فاونْديشِن","free": "فري","from all over the world": "فرُم أول أوڤَر ذَ وورلد","gardens": "جاردِنز","gateway": "جيتوي","gateway for": "جيتوي فور","gathering": "جاذَرِنج","generation": "جِنَريشِن","geographical": "جيوجرافيكل","give": "جِڤ","global": "جلوبل","go back": "جو باك","go off": "جو أوف","grain": "جرين","groundwork": "جراوندوِرك","guide": "جايد","hand over": "هاند أوڤَر","hanging gardens": "هانجِنج جاردِنز","hard": "هارد","highlight": "هايلايت","hinder": "هِندَر","historical": "هِستورِكل","important": "إمبورتِنت","important for": "إمبورتِنت فور","impress": "مبرِس","impressed": "مبرِست","impression": "مبرِشِن","impressive": "مبرِسِڤ","in the rush": "إن ذَ رَش","include": "إنكلود","increase": "إنكريس","insignificant": "إنسِجنِفِكِنت","inspiring": "إنسْبايرِنج","invention": "إنڤِنشِن","invitation": "إنڤِتيشِن","irrigation system": "إرِجيشِن سِستِم","isolation": "آيسوليشِن","justice": "جَستِس","keep records": "كيب ريكوردز","lake": "ليك","land": "لاند","laws": "لوز","lay the foundation for": "لي ذَ فاونْديشِن فور","legal code": "ليجل كود","lengthy": "لِنجثي","lifeline": "لايفلاين","likeness": "لايكنِس","linked": "لِنكت","location": "لوكيشِن","luggage": "لَجِج","mainland": "مينلاند","major": "ميجَر","make ... unique": "ميك ... يونيك","make traveling easier": "ميك تراڤِلِنج إيزيَر","maritime": "مارِتايم","material": "مَتيريَل","meeting": "ميتِنج","meeting point": "ميتِنج بوينت","mighty": "مايتي","migrant": "مايجرَنت","migrate": "مايْجريت","migration": "مايْجريشِن","migratory": "مايجرَتوري","minimize": "مِنِمايز","mining": "ماينِنج","minor": "ماينَر","misdirect": "مِسدَرِكت","mislead": "مِسليد","mistakenly": "مِستيكِنلي","name": "نيم","natural bridge": "ناتشرَل برِج","navigable": "ناڤِجَبل","navigate": "ناڤيجيت","navigation": "ناڤِجيشِن","navigator": "ناڤِجيتَر","negligible": "نِجلِجِبل","network": "نِتْوِرك","non-physical": "نون فِزِكل","notice": "نوتِس","observant": "أوبزِرڤِنت","observation": "أوبزِرڤيشِن","observe": "أوبزِرڤ","observer": "أوبزِرڤَر","obstruct": "أوبسترَكت","of": "أوف","off": "أوف","offer advantages": "أوفَر أدفانتِجِز","on": "أون","ordinary": "أوردِنِري","organization": "أورجَنَيزيشِن","over": "أوڤَر","overpowering": "أوڤَرباوَرِنج","overwhelming": "أوڤَروِلمِنج","paradise": "بارَدايس","peninsula": "بِنِنسولا","persuade": "بَرسويد","phrase": "فريز","physical": "فِزِكل","planning": "بلانِنج","play a role": "بلي أ رول","point": "بوينت","poorly": "بورلي","position": "بوزِشِن","positioning": "بوزِشِنِنج","power": "باوَر","preparation": "برِبارِيشِن","pressure": "برِشَر","produce": "بروديوس","producer": "بروديوسَر","product": "برودَكت","production": "برودَكشِن","productive": "برودَكتِڤ","productivity": "برودَكتِڤِتي","promote": "بروموت","promoter": "بروموتَر","promotion": "بروموشِن","promotional": "بروموشِنَل","proud of": "براود أوف","provide": "بروڤايد","queue": "كيو","raise": "ريز","ramen": "رامين","real": "ريال","reassure": "رِيَشور","record": "ريكورد","recorded": "ريكوردِد","recorder": "ريكوردَر","recording": "ريكوردِنج","records": "ريكوردز","reduce": "رِديوس","reducible": "رِديوسِبل","reduction": "رِدَكشِن","reductive": "رِدَكتِڤ","region": "ريجِن","reign": "رين","related": "رِلَيتِد","related to": "رِلَيتِد تو","relaxation": "رِلاكسِيشِن","release": "رِليس","remarkable": "رِماركِبل","remove": "رِموڤ","represent": "رِبرِزِنت","reroute": "ريروت","resemblance": "رِزِمبلَنس","respond": "رِسبوند","retain": "رِتين","revolution": "رِڤولوشِن","revolutionary": "رِڤولوشِنَري","revolutionize": "رِڤولوشِنايز","rich": "رِتش","role": "رول","route": "روت","royal": "رويَل","ruin": "روين","ruins": "روينز","ruler": "رولَر","rush": "رَش","scribe": "سكرايب","sea": "سي","servant": "سِرڤَنت","serve": "سِرڤ","serve as a bridge": "سِرڤ آز أ برِج","service": "سِرڤِس","serviceable": "سِرڤِسِبل","set of laws": "سِت أوف لوز","shine": "شاين","shipping": "شِبِنج","sign": "ساين","significant": "سِجنِفِكِنت","similarity": "سِمِلارِتي","simple": "سِمبل","situated at": "سِتشويتِد آت","situation": "سِتشويشِن","size": "سايز","slight": "سلايت","special": "سبِشَل","spiritual": "سبِرِتشوَل","staff": "ستاف","stay healthy": "ستاي هِلثي","steal": "ستيل","steer": "ستير","store": "ستور","strategic": "ستراتيجِك","strategically": "ستراتيجِكلي","stream": "ستريم","stress": "ستريس","stressful": "ستريسفُل","supply": "سَبايل","surface": "سِرفِس","surround": "سَراوند","surrounding": "سَراونْدِنج","surroundings": "سَراونْدِنجز","system": "سِستِم","tablets": "تابليتس","taste": "تيست","technological": "تِكنولوجِكل","temple tower": "تِمبل تاوَر","terminate": "تِرمِنيت","terrace": "تِرَس","territory": "تِرِتوري","to": "تو","tough": "تَف","tower": "تاوَر","trade": "تريد","trade with": "تريد وِذ","travel guide": "تراڤِل جايد","traveler": "تراڤِلَر","unconnected": "أنكونِكتِد","unfortunately": "أنفورتشِنِتلي","unimportant": "أنإمبورتِنت","uninspiring": "أنإنسْبايرِنج","unique": "يونيك","unrelated": "أنرِلَيتِد","use of": "يوس أوف","vital": "ڤايتَل","water supply": "ووتَر سَبايل","well": "وِل","with": "وِذ","withhold": "وِذهولد","world": "وورلد","worship": "وِرْشِب","ziggurat": "زِجَرَت"};
+function pronKey(s){ return String(s==null?'':s).toLowerCase().replace(/[\u2019']/g,"'").replace(/\s+/g,' ').trim(); }
+function pronOf(s){
+  const k=pronKey(s);
+  if(!k) return '';
+  if(PRON[k]) return PRON[k];
+  const bare=k.replace(/^(the|a|an)\s+/,'');
+  if(PRON[bare]) return PRON[bare];
+  const parts=bare.split(/[\s\/]+/).filter(Boolean);
+  if(parts.length>1){
+    const got=parts.map(function(p){ return PRON[p]||''; });
+    if(got.every(function(x){ return !!x; })) return got.join(' ');
+  }
+  if(/ies$/.test(bare) && PRON[bare.slice(0,-3)+'y']) return PRON[bare.slice(0,-3)+'y'];
+  if(/es$/.test(bare) && PRON[bare.slice(0,-2)]) return PRON[bare.slice(0,-2)];
+  if(/s$/.test(bare) && PRON[bare.slice(0,-1)]) return PRON[bare.slice(0,-1)];
+  return '';
+}
+function pronHTML(s, big){
+  const p=pronOf(s);
+  if(!p) return '';
+  return '<div class="pron'+(big?' big':'')+'">'+esc(p)+'</div>';
+}
+function pronListHTML(s){
+  const parts=String(s==null?'':s).split('/').map(function(x){return x.trim();}).filter(Boolean);
+  const out=[];
+  parts.forEach(function(p){ const q=pronOf(p); if(q) out.push(q); });
+  if(!out.length) return '';
+  return '<div class="pron">'+esc(out.join(' · '))+'</div>';
+}
+
 let toastTimer=null;
 function toast(msg){
   const t=$('toast'); t.textContent=msg; t.classList.add('on');
@@ -574,15 +615,16 @@ function toast(msg){
 const SPEECH = ('speechSynthesis' in window) && ('SpeechSynthesisUtterance' in window);
 const SPEECH_RATE_KEY='mh_vocab_speech_rate';
 const SPEECH_RATES=[
-  {value:0.5,label:'بطيء جدًا 0.5×'},
-  {value:0.65,label:'بطيء 0.65×'},
-  {value:0.9,label:'عادي 0.9×'}
+  {value:0.8,label:'أبطأ 0.8×'},
+  {value:1,label:'عادي 1×'},
+  {value:1.2,label:'أسرع 1.2×'}
 ];
-let speechRate=0.5;
+const DEFAULT_SPEECH_RATE=1;
+let speechRate=DEFAULT_SPEECH_RATE;
 try{
   const savedRate=Number(localStorage.getItem(SPEECH_RATE_KEY));
-  if(SPEECH_RATES.some(function(r){return r.value===savedRate;})) speechRate=savedRate;
-}catch(e){}
+  speechRate=SPEECH_RATES.some(function(r){return r.value===savedRate;}) ? savedRate : DEFAULT_SPEECH_RATE;
+}catch(e){ speechRate=DEFAULT_SPEECH_RATE; }
 let cachedSpeechVoices=[];
 let speechVoicesReady=false;
 let pendingSpeechVoiceWaiters=[];
@@ -593,9 +635,12 @@ function normalizedVoiceLang(v){
 function voiceQuality(v){
   const name=String((v&&v.name)||'');
   let score=0;
-  if(/neural|natural|enhanced|premium|online/i.test(name)) score+=100;
-  if(/aria|jenny|samantha|google/i.test(name)) score+=10;
-  if(v&&v.localService) score+=1;
+  if(/neural|natural|enhanced|premium|online|siri/i.test(name)) score+=100;
+  if(/google us english|google uk english/i.test(name)) score+=60;
+  if(/samantha|daniel|karen|serena|moira|tessa|aria|jenny|guy|sonia|ryan|libby|michelle|allison|ava|tom|emma/i.test(name)) score+=40;
+  if(/google/i.test(name)) score+=15;
+  if(/compact|espeak|pico/i.test(name)) score-=60;
+  if(v&&v.localService) score+=2;
   return score;
 }
 function bestVoice(list){
@@ -652,14 +697,16 @@ function selectVoice(text,voices){
     if(sa.length) return bestVoice(sa);
     return bestVoice(vs.filter(function(v){return /^ar(?:-|$)/.test(lang(v));}));
   }
-  const english=vs.filter(function(v){return /^en-(?:us|gb)$/.test(lang(v));});
-  if(english.length){
-    return english.sort(function(a,b){
-      const score=function(v){return voiceQuality(v)+(lang(v)==='en-us'?1:0);};
-      return score(b)-score(a);
-    })[0];
-  }
-  return bestVoice(vs.filter(function(v){return /^en(?:-|$)/.test(lang(v));}));
+  const english=vs.filter(function(v){return /^en(?:-|$)/.test(lang(v));});
+  if(!english.length) return null;
+  const score=function(v){
+    let s=voiceQuality(v);
+    if(lang(v)==='en-us') s+=6;
+    else if(lang(v)==='en-gb') s+=5;
+    else if(lang(v)==='en-au'||lang(v)==='en-ca'||lang(v)==='en-ie'||lang(v)==='en-nz') s+=3;
+    return s;
+  };
+  return english.slice().sort(function(a,b){ return score(b)-score(a); })[0]||null;
 }
 function setSpeechRate(value){
   const rate=Number(value);
@@ -672,25 +719,64 @@ function setSpeechRate(value){
     button.setAttribute('aria-pressed',selected?'true':'false');
   });
 }
-async function speak(text){
-  if(!SPEECH){toast('النطق مش مدعوم على الجهاز ده');return;}
+let speechTimer=null, speechRetryTimer=null;
+function speak(text){
+  if(!SPEECH){ toast('المتصفح ده مش بيدعم النطق الصوتي'); return; }
+  const value=String(text==null?'':text).trim();
+  if(!value) return;
+  const arabic=isArabicText(value);
   const requestId=++speechRequestId;
+  // إلغاء أي صوت شغال الأول — يمنع تداخل الأصوات عند الضغط المتكرر
   try{
-    speechSynthesis.cancel();
-    const value=String(text);
-    const arabic=isArabicText(value);
-    const voices=await waitForSpeechVoices();
+    if(speechSynthesis.speaking||speechSynthesis.pending||speechSynthesis.paused) speechSynthesis.cancel();
+    if(speechSynthesis.paused) speechSynthesis.resume();
+  }catch(e){}
+  clearTimeout(speechTimer); clearTimeout(speechRetryTimer);
+  // فاصل صغير بعد الإلغاء: كروم على أندرويد بيسيب أول تشغيل لو اتنفذ في نفس اللحظة
+  speechTimer=setTimeout(function(){ startSpeech(value,arabic,requestId,false); },70);
+}
+function startSpeech(value,arabic,requestId,isRetry){
+  if(requestId!==speechRequestId) return;
+  waitForSpeechVoices().then(function(voices){
     if(requestId!==speechRequestId) return;
     const voice=selectVoice(value,voices);
-    const hasArabicVoice=voices.some(function(v){return /^ar(?:-|$)/.test(normalizedVoiceLang(v));});
-    if(arabic&&speechVoicesReady&&!hasArabicVoice) toast('النطق العربي محتاج صوت عربي على الجهاز (الإنجليزي شغال عادي)');
+    if(!arabic&&!voice&&voices.length){
+      toast('مفيش صوت إنجليزي على الجهاز — نزّل صوت إنجليزي من إعدادات الجهاز');
+      return;
+    }
+    let started=false;
     const u=new SpeechSynthesisUtterance(value);
     u.lang=voice&&voice.lang ? voice.lang : (arabic?'ar-EG':'en-US');
     u.rate=speechRate;
     u.pitch=1;
+    u.volume=1;
     if(voice) u.voice=voice;
-    speechSynthesis.speak(u);
-  }catch(e){toast('مش قادر يشغل الصوت');}
+    u.onstart=function(){ started=true; };
+    u.onend=function(){ started=true; };
+    u.onerror=function(ev){
+      const err=String((ev&&ev.error)||'');
+      if(err==='interrupted'||err==='canceled'||err==='cancel') return;
+      if(requestId!==speechRequestId) return;
+      if(err==='not-allowed') toast('المتصفح مانع الصوت — دوس على الصفحة الأول واسمح بالصوت');
+      else if(err==='audio-busy') toast('الجهاز مشغول بصوت تاني — استنى لحظة وجرّب');
+      else toast('الصوت مش قادر يشتغل — دوس تاني');
+    };
+    try{
+      speechSynthesis.speak(u);
+    }catch(e){
+      toast('الصوت مش قادر يشتغل — دوس تاني');
+      return;
+    }
+    if(!isRetry){
+      clearTimeout(speechRetryTimer);
+      speechRetryTimer=setTimeout(function(){
+        if(requestId!==speechRequestId||started) return;
+        if(speechSynthesis.speaking||speechSynthesis.pending) return;
+        try{ speechSynthesis.cancel(); }catch(e){}
+        startSpeech(value,arabic,requestId,true);
+      },650);
+    }
+  });
 }
 
 /* ================= unit model ================= */
@@ -775,6 +861,7 @@ function paintHeader(){
     b.onclick=function(){ if(u.id!==U.id) switchUnit(u.id); };
     tabs.appendChild(b);
   });
+  paintSpeedBar();
   const bar=$('modeBar'); bar.innerHTML='';
   MODES.forEach(function(m){
     const b=document.createElement('button');
@@ -816,11 +903,16 @@ function speaker(en){
   if(!SPEECH) return '';
   return '<span class="speech-controls">'
     +'<button class="speak" data-act="say" data-v="'+esc(en)+'" title="اسمع النطق" aria-label="اسمع النطق">🔊</button>'
-    +SPEECH_RATES.map(function(r){
-      const selected=r.value===speechRate;
-      return '<button class="speed-btn'+(selected?' on':'')+'" data-act="speed" data-v="'+r.value+'" aria-pressed="'+(selected?'true':'false')+'" title="اختيار سرعة النطق">'+r.label+'</button>';
-    }).join('')
     +'</span>';
+}
+function paintSpeedBar(){
+  const bar=$('speedBar');
+  if(!bar) return;
+  if(!SPEECH){ bar.innerHTML='<span class="lbl">النطق الصوتي مش مدعوم على المتصفح ده</span>'; return; }
+  bar.innerHTML='<span class="lbl">سرعة النطق</span>'+SPEECH_RATES.map(function(r){
+    const selected=r.value===speechRate;
+    return '<button class="speed-btn'+(selected?' on':'')+'" data-act="speed" data-v="'+r.value+'" aria-pressed="'+(selected?'true':'false')+'">'+r.label+'</button>';
+  }).join('');
 }
 function meaningOf(it){ return it.flag ? '<span class="flag">⚠</span> ' + esc(it.ar) : esc(it.ar); }
 function itemByWord(w){
@@ -843,10 +935,12 @@ function afterRender(){
 
 /* ---------- cards ---------- */
 function cardHTML(it, dir, flipped){
-  const front = dir==='en2ar' ? '<div class="front en">'+esc(it.en)+'</div>' : '<div class="front">'+meaningOf(it)+'</div>';
+  const front = dir==='en2ar'
+    ? '<div class="front en">'+esc(it.en)+'</div>'+pronHTML(it.en,true)
+    : '<div class="front">'+meaningOf(it)+'</div>';
   const back  = dir==='en2ar'
-    ? '<div class="sub en" style="font-size:18px;color:#9fb0c9;font-weight:600">'+esc(it.en)+'</div><div class="back">'+meaningOf(it)+'</div>'
-    : '<div class="sub" style="font-size:18px;color:#9fb0c9;font-weight:600">'+meaningOf(it)+'</div><div class="back en">'+esc(it.en)+'</div>';
+    ? '<div class="sub en" style="font-size:18px;color:#9fb0c9;font-weight:600">'+esc(it.en)+'</div>'+pronHTML(it.en)+'<div class="back">'+meaningOf(it)+'</div>'
+    : '<div class="sub" style="font-size:18px;color:#9fb0c9;font-weight:600">'+meaningOf(it)+'</div><div class="back en">'+esc(it.en)+'</div>'+pronHTML(it.en,true);
   const m = mastery(it.id);
   let dots='<div class="dots">'; for(let i=0;i<3;i++) dots+='<i class="'+(i<m?'on':'')+'"></i>'; dots+='</div>';
   return '<div class="fcard'+(flipped?' flipped':'')+'" data-act="flip">'
@@ -858,7 +952,7 @@ function cardHTML(it, dir, flipped){
       + '<span class="sub">'+(flipped ? 'اضغط للرجوع' : 'اضغط على الكارت')+'</span>'
     + '</div>'
     + dots
-    + (it.kind==='syn' ? '<div class="sub" style="font-size:12px;margin-top:8px">المرادف: <span class="en">'+esc(it.syn)+'</span> — المضاد: <span class="en">'+esc(it.ant)+'</span></div>' : '')
+    + (it.kind==='syn' ? '<div class="sub" style="font-size:12px;margin-top:8px">المرادف: <span class="en">'+esc(it.syn)+'</span>'+pronListHTML(it.syn)+' — المضاد: <span class="en">'+esc(it.ant)+'</span>'+pronListHTML(it.ant)+'</div>' : '')
     + '</div>';
 }
 function vCards(){
@@ -925,7 +1019,7 @@ function vRecall(){
   if(q.done){
     h += '<div class="explain" style="margin-top:10px">'
       + (q.ok ? '<b>صح ✓</b> ' : '<b style="color:#ffb4b4">غلط ✗</b> ')
-      + 'الإجابة: <span class="en" style="font-weight:700">'+esc(it.en)+'</span>'
+      + 'الإجابة: <span class="en" style="font-weight:700">'+esc(it.en)+'</span>'+pronHTML(it.en)
       + (it.flag ? ' <span class="flag">⚠ المعنى مقطوع في الصورة</span>' : '')
       + '</div>';
     h += '<div class="row" style="margin-top:10px;gap:8px">'+speaker(it.en)+'<button class="btn primary wide" data-act="nextRecall">التالي ←</button></div>';
@@ -990,7 +1084,7 @@ function vMcq(){
   });
   if(q.shown){
     const it=cur.item;
-    h+='<div class="explain"><b>'+esc(it.en)+'</b> = '+meaningOf(it)+(it.pos?' <span class="muted">'+esc(it.pos)+'</span>':'')
+    h+='<div class="explain"><b class="en">'+esc(it.en)+'</b>'+pronHTML(it.en)+' = '+meaningOf(it)+(it.pos?' <span class="muted">'+esc(it.pos)+'</span>':'')
       +(it.kind==='syn'?'<br><span class="muted">المرادف: <span class="en">'+esc(it.syn)+'</span> — المضاد: <span class="en">'+esc(it.ant)+'</span></span>':'')
       +'</div>';
     h+='<div class="row" style="margin-top:10px;gap:8px">'+speaker(it.en)+'<button class="btn primary wide" data-act="nextMcq">التالي ←</button></div>';
@@ -1032,7 +1126,7 @@ function vSentence(){
   if(q.shown){
     const w = cur.word;
     const it = U.items.filter(function(x){ return x.en.toLowerCase()===String(w).toLowerCase(); })[0];
-    h+='<div class="explain">الإجابة: <b class="en">'+esc(w)+'</b>'+(it?' — '+meaningOf(it):'')+'</div>';
+    h+='<div class="explain">الإجابة: <b class="en">'+esc(w)+'</b>'+pronHTML(w)+(it?' — '+meaningOf(it):'')+'</div>';
     h+='<div class="row" style="margin-top:10px;gap:8px">'+speaker(w)+'<button class="btn primary wide" data-act="nextSentence">التالي ←</button></div>';
   }
   h+='</div>';
@@ -1080,10 +1174,10 @@ function vExam(){
   }else{
     h+='<div class="qtext">'+ esc(cur.item.ar) +' <span class="muted" style="font-size:12px">'+esc(posLabel(cur.item.pos))+'</span></div>'
       +'<input type="text" id="wIn" placeholder="English word…" autocomplete="off" autocapitalize="off" spellcheck="false">'
-      +(cur.chosen>-1 ? '<div class="explain" style="margin-top:10px">'+(cur.ok?'<b>صح ✓</b>':'<b style="color:#ffb4b4">غلط ✗</b>')+' الإجابة: <span class="en" style="font-weight:700">'+esc(cur.item.en)+'</span></div>' : '');
+      +(cur.chosen>-1 ? '<div class="explain" style="margin-top:10px">'+(cur.ok?'<b>صح ✓</b>':'<b style="color:#ffb4b4">غلط ✗</b>')+' الإجابة: <span class="en" style="font-weight:700">'+esc(cur.item.en)+'</span>'+pronHTML(cur.item.en)+'</div>' : '');
   }
   if(cur.chosen>-1 && cur.kind==='mcq'){
-    h+='<div class="explain">'+esc(cur.item.en)+' = '+meaningOf(cur.item)+'</div>';
+    h+='<div class="explain"><span class="en">'+esc(cur.item.en)+'</span>'+pronHTML(cur.item.en)+' = '+meaningOf(cur.item)+'</div>';
   }
   if(cur.chosen>-1 && cur.kind==='sentence'){
     h+='<div class="explain">الإجابة: <b class="en">'+esc(cur.word)+'</b></div>';
@@ -1119,7 +1213,7 @@ function examResult(){
     wrongs.forEach(function(q){
       const ans = q.kind==='recall' ? q.item.en : q.options[q.answer];
       const mine = q.kind==='recall' ? (q.user||'—') : (q.chosen>=0?q.options[q.chosen]:'—');
-      h+='<tr><td class="w en">'+esc(ans)+'</td><td class="muted">'+esc(mine)+'</td></tr>';
+      h+='<tr><td class="w en">'+esc(ans)+pronHTML(ans)+'</td><td class="muted">'+esc(mine)+'</td></tr>';
     });
     h+='</tbody></table></div>';
     h+='<button class="btn primary wide" style="margin-top:12px" data-act="exDrill">ثبّت الغلط في وضع التثبيت</button>';
@@ -1156,7 +1250,7 @@ function vDrill(){
     h+='<input type="text" id="wIn" placeholder="English word…" autocomplete="off" autocapitalize="off" spellcheck="false">'
       +'<div class="row" style="margin-top:10px"><button class="btn primary wide" data-act="drillCheck">تحقق</button></div>';
   }else{
-    h+='<div class="explain">'+(D.ok?'<b>صح ✓</b>':'<b style="color:#ffb4b4">غلط ✗</b>')+' الإجابة: <span class="en" style="font-weight:700">'+esc(it.en)+'</span></div>';
+    h+='<div class="explain">'+(D.ok?'<b>صح ✓</b>':'<b style="color:#ffb4b4">غلط ✗</b>')+' الإجابة: <span class="en" style="font-weight:700">'+esc(it.en)+'</span>'+pronHTML(it.en)+'</div>';
     h+='<div class="row" style="margin-top:10px;gap:8px">'+speaker(it.en)+'<button class="btn primary wide" data-act="drillNext">التالي ←</button></div>';
   }
   h+='</div>';
@@ -1174,7 +1268,7 @@ function vBook(){
     h+='<div class="tblwrap"><table><thead><tr><th>الكلمة</th><th>المعنى</th><th>النوع</th><th></th></tr></thead><tbody>';
     g.items.forEach(function(r){
       const flag=r[3]==='!';
-      h+='<tr><td class="w en">'+esc(r[0])+'</td><td>'+(flag?'<span class="flag">⚠</span> ':'')+esc(r[1])+'</td><td class="p">'+esc(r[2]||'')+'</td>'
+      h+='<tr><td class="w en">'+esc(r[0])+pronHTML(r[0])+'</td><td>'+(flag?'<span class="flag">⚠</span> ':'')+esc(r[1])+'</td><td class="p">'+esc(r[2]||'')+'</td>'
         +'<td>'+speaker(r[0])+'</td></tr>';
     });
     h+='</tbody></table></div>';
@@ -1183,17 +1277,17 @@ function vBook(){
     h+='<div class="bookh">Word Families</div>';
     h+='<div class="tblwrap"><table><thead><tr><th>الأصل</th><th>الفعل</th><th>الاسم</th><th>الصفة</th></tr></thead><tbody>';
     U.families.forEach(function(f){
-      const pick=function(p){ return f.cells.filter(function(c){return c[0]===p;}).map(function(c){ return '<div><span class="en">'+esc(c[1])+'</span> <span class="muted">'+esc(c[2])+'</span></div>'; }).join('')||'—'; };
-      h+='<tr><td class="w en">'+esc(f.base)+'</td><td>'+pick('v')+'</td><td>'+pick('n')+'</td><td>'+pick('adj')+'</td></tr>';
+      const pick=function(p){ return f.cells.filter(function(c){return c[0]===p;}).map(function(c){ return '<div><span class="en">'+esc(c[1])+'</span>'+pronHTML(c[1])+' <span class="muted">'+esc(c[2])+'</span></div>'; }).join('')||'—'; };
+      h+='<tr><td class="w en">'+esc(f.base)+pronHTML(f.base)+'</td><td>'+pick('v')+'</td><td>'+pick('n')+'</td><td>'+pick('adj')+'</td></tr>';
     });
     h+='</tbody></table></div>';
   }
   h+='<div class="bookh">Words, Synonyms &amp; Antonyms</div>';
   h+='<div class="tblwrap"><table><thead><tr><th>الكلمة</th><th>المرادف</th><th>المضاد</th></tr></thead><tbody>';
   U.syn.forEach(function(r){
-    h+='<tr><td class="w">'+esc(r[0])+'<div class="muted" style="font-size:11px">'+esc(r[1])+'</div></td>'
-      +'<td><span class="en">'+esc(r[2])+'</span><div class="muted" style="font-size:11px">'+esc(r[4])+'</div></td>'
-      +'<td><span class="en">'+esc(r[3])+'</span><div class="muted" style="font-size:11px">'+esc(r[5])+'</div></td></tr>';
+    h+='<tr><td class="w">'+esc(r[0])+pronHTML(r[0])+'<div class="muted" style="font-size:11px">'+esc(r[1])+'</div></td>'
+      +'<td><span class="en">'+esc(r[2])+'</span>'+pronListHTML(r[2])+'<div class="muted" style="font-size:11px">'+esc(r[4])+'</div></td>'
+      +'<td><span class="en">'+esc(r[3])+'</span>'+pronListHTML(r[3])+'<div class="muted" style="font-size:11px">'+esc(r[5])+'</div></td></tr>';
   });
   h+='</tbody></table></div>';
   h+='<div class="bookh">Examples</div><div class="panel">';
@@ -1233,7 +1327,7 @@ function vStats(){
     h+='<div class="tblwrap"><table><thead><tr><th>الكلمة</th><th>المعنى</th><th></th></tr></thead><tbody>';
     S.wrong.forEach(function(id){
       const it=U.byId[id]; if(!it) return;
-      h+='<tr><td class="w en">'+esc(it.en)+'</td><td>'+meaningOf(it)+'</td><td>'+speaker(it.en)+'</td></tr>';
+      h+='<tr><td class="w en">'+esc(it.en)+pronHTML(it.en)+'</td><td>'+meaningOf(it)+'</td><td>'+speaker(it.en)+'</td></tr>';
     });
     h+='</tbody></table></div>';
     h+='<div class="row" style="margin-top:10px"><button class="btn primary wide" data-act="goto" data-v="drill">ثبّت الكلمات دي</button></div></div>';
@@ -1440,7 +1534,7 @@ if('serviceWorker' in navigator){
 }
 })();
 </script>
-<footer class="version">v2.1</footer>
+<footer class="version">v3.0 · نطق عربي + صوت محسّن</footer>
 </body>
 </html>
 
