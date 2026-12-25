@@ -766,7 +766,6 @@ function playAudioUrl(url,onFail){
   let failed=false;
   const fail=function(){ if(failed) return; failed=true; clearTimeout(el._failTimer); onFail(); };
   el.onerror=fail;
-  el.onstalled=fail;
   try{ el.playbackRate=speechRate; }catch(e){}
   try{ el.preservesPitch=true; }catch(e){}
   el.src=url;
@@ -1653,7 +1652,7 @@ if('serviceWorker' in navigator){
 }
 })();
 </script>
-<footer class="version">v3.2 · نطق عربي + صوت محسّن</footer>
+<footer class="version">v3.3 · نطق عربي + صوت محسّن</footer>
 </body>
 </html>
 
